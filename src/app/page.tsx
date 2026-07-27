@@ -1,5 +1,4 @@
 import { HeroSection } from "@/components/sections/HeroSection";
-import { LiveDemoSection } from "@/components/sections/LiveDemoSection";
 import { ProblemSection } from "@/components/sections/ProblemSection";
 import { EcosystemSection } from "@/components/sections/EcosystemSection";
 import { DriverExperienceSection } from "@/components/sections/DriverExperienceSection";
@@ -7,18 +6,19 @@ import { MechanicExperienceSection } from "@/components/sections/MechanicExperie
 import { GarageExperienceSection } from "@/components/sections/GarageExperienceSection";
 import { FleetExperienceSection } from "@/components/sections/FleetExperienceSection";
 import { MarketplaceSection } from "@/components/sections/MarketplaceSection";
+import { AIFeaturesSection } from "@/components/sections/AIFeaturesSection";
 import { DashboardShowcaseSection } from "@/components/sections/DashboardShowcaseSection";
 import { TechnologySection } from "@/components/sections/TechnologySection";
-import { StatsSection } from "@/components/sections/StatsSection";
+import { SecurityTrustSection } from "@/components/sections/SecurityTrustSection";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { RoadmapSection } from "@/components/sections/RoadmapSection";
+import { CompanySection } from "@/components/sections/CompanySection";
 import { CTASection } from "@/components/sections/CTASection";
 
 export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <div className="border-t border-slate-100" />
-      <LiveDemoSection />
       <div className="border-t border-slate-100" />
       <ProblemSection />
       <div className="border-t border-slate-100" />
@@ -34,13 +34,19 @@ export default function HomePage() {
       <div className="border-t border-slate-100" />
       <MarketplaceSection />
       <div className="border-t border-slate-100" />
+      <AIFeaturesSection />
+      <div className="border-t border-slate-100" />
       <DashboardShowcaseSection />
       <div className="border-t border-slate-100" />
       <TechnologySection />
       <div className="border-t border-slate-100" />
-      <StatsSection />
+      <SecurityTrustSection />
+      <div className="border-t border-slate-100" />
+      <TestimonialsSection />
       <div className="border-t border-slate-100" />
       <RoadmapSection />
+      <div className="border-t border-slate-100" />
+      <CompanySection />
       <div className="border-t border-slate-100" />
       <CTASection />
     </>

@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { Navigation } from "@/components/layout/Navigation";
 import { NavigationMobile } from "@/components/layout/NavigationMobile";
 import { Footer } from "@/components/layout/Footer";
+import { LoadingIntro } from "@/components/loading/LoadingIntro";
 import "./globals.css";
 
 const inter = Inter({
@@ -38,6 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable}`}>
       <body className="min-h-screen bg-background text-text-primary antialiased">
+        <LoadingIntro />
         <Navigation />
         <NavigationMobile />
         <main>{children}</main>
