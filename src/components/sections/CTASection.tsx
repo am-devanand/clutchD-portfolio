@@ -3,13 +3,17 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 
-function IndiaMapOutline() {
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+/* ── India Map Outline ── */
+
+function IndiaMapOutline({ className = "" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 410 500"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.03]"
+      className={className}
       aria-hidden="true"
     >
       <path
@@ -88,6 +92,8 @@ function IndiaMapOutline() {
   );
 }
 
+/* ── Animation variants ── */
+
 const contentVariants = {
   hidden: { opacity: 0, y: 24 },
   visible: {
@@ -95,42 +101,85 @@ const contentVariants = {
     y: 0,
     transition: {
       duration: 0.7,
-      ease: [0.16, 1, 0.3, 1] as const,
+      ease: EASE,
     },
   },
 };
 
+/* ── Arrow Icon ── */
+
+function ArrowIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="transition-transform duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
+      aria-hidden="true"
+    >
+      <path
+        d="M6 12L10 8L6 4"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/* ── Section ── */
+
 export function CTASection() {
   return (
-    <section className="relative overflow-hidden bg-white py-24">
-      <IndiaMapOutline />
-      <div className="mx-auto max-w-7xl px-6 text-center">
+    <section className="relative overflow-hidden bg-white py-24 lg:py-32">
+      {/* Subtle gradient atmosphere for visual depth */}
+      <div
+        className="pointer-events-none absolute -left-1/2 top-0 h-full w-1/2"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37,99,235,0.04), transparent)",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* India Map — right-side decorative graphic */}
+      <div className="pointer-events-none absolute bottom-0 right-0 top-0 flex w-1/2 select-none items-center justify-center opacity-[0.07]">
+        <IndiaMapOutline className="h-4/5 w-auto max-w-[320px]" />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-6">
         <motion.div
           variants={contentVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-40px" }}
+          className="max-w-2xl"
         >
           <h2 className="text-balance text-3xl font-medium tracking-tight text-slate-900 md:text-4xl lg:text-5xl">
             Ready to transform your{" "}
             <span className="text-slate-800">automotive business?</span>
           </h2>
-          <p className="mx-auto mb-10 mt-4 max-w-lg text-balance text-slate-500">
+          <p className="mb-10 mt-4 max-w-lg text-balance text-slate-500">
             Join thousands of mechanics, garages, and fleet operators already
             using ClutchD.
           </p>
-          <div className="inline-flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="flex flex-col items-start gap-4 sm:flex-row">
             <Link
               href="/solutions/customers"
-              className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-medium text-white transition hover:scale-[1.02] hover:bg-blue-700"
+              className="group inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-medium text-white shadow-sm transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02] hover:bg-blue-700 hover:shadow-md focus:ring-2 focus:ring-blue-500 active:scale-[0.98]"
             >
               Get Started
+              <ArrowIcon />
             </Link>
             <Link
               href="mailto:sales@clutchd.com"
-              className="rounded-xl border border-slate-300 px-6 py-3 text-sm font-medium text-slate-700 transition hover:border-slate-400 hover:bg-slate-50"
+              className="group inline-flex items-center gap-2 rounded-xl border border-slate-300 px-6 py-3 text-sm font-medium text-slate-700 transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-blue-200 hover:text-blue-600 focus:ring-2 focus:ring-blue-500 active:scale-[0.98]"
             >
               Book a Demo
+              <ArrowIcon />
             </Link>
           </div>
         </motion.div>
