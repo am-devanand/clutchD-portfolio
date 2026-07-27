@@ -1,5 +1,220 @@
+"use client";
+
 import Link from "next/link";
-import { site } from "@/data/site";
+
+/* ── Inline SVG Icons ── */
+
+function LogoIcon() {
+  return (
+    <svg
+      width={20}
+      height={20}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v4M12 18v4M22 12h-4M6 12H2" />
+    </svg>
+  );
+}
+
+function MapPinIcon() {
+  return (
+    <svg
+      width={16}
+      height={16}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="mt-0.5 shrink-0"
+    >
+      <path d="M21 10c0 6-9 13-9 13S3 16 3 10a9 9 0 0 1 18 0Z" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
+  );
+}
+
+function PhoneIcon() {
+  return (
+    <svg
+      width={16}
+      height={16}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="mt-0.5 shrink-0"
+    >
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z" />
+    </svg>
+  );
+}
+
+function MailIcon() {
+  return (
+    <svg
+      width={16}
+      height={16}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <rect width={20} height={16} x={2} y={4} rx={2} />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </svg>
+  );
+}
+
+function ClockIcon() {
+  return (
+    <svg
+      width={16}
+      height={16}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <circle cx={12} cy={12} r={10} />
+      <polyline points="12 6 12 12 16 14" />
+    </svg>
+  );
+}
+
+function LinkedInIcon() {
+  return (
+    <svg
+      width={16}
+      height={16}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+    </svg>
+  );
+}
+
+function TwitterIcon() {
+  return (
+    <svg
+      width={16}
+      height={16}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg
+      width={16}
+      height={16}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+    </svg>
+  );
+}
+
+function GitHubIcon() {
+  return (
+    <svg
+      width={16}
+      height={16}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+    </svg>
+  );
+}
+
+/* ── Column data ── */
+
+const columns = [
+  {
+    title: "Platform",
+    links: [
+      { label: "Command Center", href: "/platform/command-center" },
+      { label: "Live Tracking", href: "/platform/live-tracking" },
+      { label: "Service Catalog", href: "/platform/service-catalog" },
+      { label: "Marketplace", href: "/marketplace" },
+    ],
+  },
+  {
+    title: "Solutions",
+    links: [
+      { label: "Fleet Operators", href: "/solutions/fleet-operators" },
+      { label: "EV Ecosystems", href: "/solutions/ev-ecosystems" },
+      { label: "Insurance Providers", href: "/solutions/insurance" },
+      { label: "Towing Partners", href: "/solutions/towing" },
+    ],
+  },
+  {
+    title: "Technology",
+    links: [
+      { label: "Smart Dispatch", href: "/technology/smart-dispatch" },
+      { label: "Operations Analytics", href: "/technology/analytics" },
+      { label: "Live Radar", href: "/technology/live-radar" },
+      { label: "API Integrations", href: "/technology/api" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About", href: "/company/about" },
+      { label: "Contact", href: "/company/contact" },
+      { label: "Partner With Us", href: "/company/partners" },
+      { label: "Careers", href: "/company/careers" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Privacy Policy", href: "/legal/privacy" },
+      { label: "Terms of Service", href: "/legal/terms" },
+    ],
+  },
+];
+
+const socialLinks = [
+  { name: "LinkedIn", href: "https://linkedin.com/company/clutchd", icon: LinkedInIcon },
+  { name: "Twitter / X", href: "https://x.com/clutchd", icon: TwitterIcon },
+  { name: "Instagram", href: "https://instagram.com/clutchd", icon: InstagramIcon },
+  { name: "GitHub", href: "https://github.com/clutchd", icon: GitHubIcon },
+];
+
+/* ── Sub-components ── */
 
 function FooterColumn({
   title,
@@ -10,15 +225,15 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h4 className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-400">
+      <h3 className="text-xs font-black uppercase tracking-[0.22em] text-slate-400">
         {title}
-      </h4>
-      <ul className="space-y-3">
+      </h3>
+      <ul className="mt-5 space-y-3">
         {links.map((link) => (
           <li key={link.href}>
             <Link
               href={link.href}
-              className="text-sm text-slate-500 transition-colors hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 rounded"
+              className="text-sm font-semibold text-slate-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 rounded"
             >
               {link.label}
             </Link>
@@ -29,68 +244,92 @@ function FooterColumn({
   );
 }
 
-const socialIcons: Record<string, React.ReactNode> = {
-  twitter: (
-    <svg width={16} height={16} viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z" fill="currentColor" />
-    </svg>
-  ),
-  linkedin: (
-    <svg width={16} height={16} viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146Zm4.943 12.248V6.169H2.542v7.225h2.401Zm-1.2-8.212c.837 0 1.358-.555 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .693.521 1.248 1.327 1.248h.016Zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4Z" fill="currentColor" />
-    </svg>
-  ),
-  github: (
-    <svg width={16} height={16} viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" fill="currentColor" />
-    </svg>
-  ),
-  youtube: (
-    <svg width={16} height={16} viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.007 2.007 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.007 2.007 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31.4 31.4 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.007 2.007 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A99.788 99.788 0 0 1 7.858 2h.193ZM6.4 5.209v4.818l4.157-2.408L6.4 5.209Z" fill="currentColor" />
-    </svg>
-  ),
-};
+/* ── Main Footer ── */
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200 bg-white py-20">
-      <div className="mx-auto max-w-7xl px-6">
-        {/* Logo + tagline */}
-        <div className="mb-12">
-          <Link href="/" className="text-lg font-semibold tracking-tight text-slate-900">
-            {site.name}
-          </Link>
-          <p className="mt-2 max-w-xs text-sm text-slate-500">{site.tagline}</p>
+    <footer className="footer-gradient border-t border-slate-800 text-white">
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-[1.15fr_1.85fr]">
+          {/* ── Left: Brand ── */}
+          <div>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-3"
+              aria-label="ClutchD — Home"
+            >
+              <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-white text-slate-950">
+                <LogoIcon />
+              </span>
+              <span>
+                <span className="block text-2xl font-black tracking-tight">
+                  ClutchD
+                </span>
+                <span className="mt-1 block text-[0.68rem] font-black uppercase tracking-[0.24em] text-blue-200">
+                  Mobility Infrastructure
+                </span>
+              </span>
+            </Link>
+
+            <p className="mt-6 max-w-md text-sm font-medium leading-7 text-slate-300">
+              The connected operating system for automotive care. ClutchD connects
+              drivers, mechanics, garages, and fleets on a single platform.
+            </p>
+
+            {/* Contact info */}
+            <div className="mt-7 grid gap-3 text-sm text-slate-300">
+              <div className="flex items-start gap-3">
+                <MapPinIcon />
+                <span>Coimbatore, Tamil Nadu, India</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <PhoneIcon />
+                <span>+91 XXXXXXXXXX</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <MailIcon />
+                <a
+                  href="mailto:hello@clutchd.com"
+                  className="transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 rounded"
+                  aria-label="Send email to hello@clutchd.com"
+                >
+                  hello@clutchd.com
+                </a>
+              </div>
+              <div className="flex items-center gap-3">
+                <ClockIcon />
+                <span>Available 24/7</span>
+              </div>
+            </div>
+          </div>
+
+          {/* ── Right: Column grid ── */}
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+            {columns.map((col) => (
+              <FooterColumn key={col.title} title={col.title} links={col.links} />
+            ))}
+          </div>
         </div>
 
-        {/* 4-column grid: 1 col on sm, 2 on md, 4 on lg */}
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-          <FooterColumn title="Product" links={site.footer.product} />
-          <FooterColumn title="Solutions" links={site.footer.solutions} />
-          <FooterColumn title="Company" links={site.footer.company} />
-          <FooterColumn title="Legal" links={site.footer.legal} />
-        </div>
+        {/* ── Bottom bar ── */}
+        <div className="mt-14 flex flex-col gap-5 border-t border-white/10 pt-8 md:flex-row md:items-center md:justify-between">
+          <p className="text-sm font-medium text-slate-400">
+            &copy; {year} ClutchD. All rights reserved.
+          </p>
 
-        {/* Bottom bar */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 md:flex-row">
-          <span className="text-xs text-slate-400">
-            &copy; {year} {site.name}. All rights reserved.
-          </span>
-
-          <div className="flex items-center gap-4">
-            {Object.entries(site.social).map(([name, url]) => (
+          <div className="flex flex-wrap items-center gap-2">
+            {socialLinks.map(({ name, href, icon: Icon }) => (
               <a
                 key={name}
-                href={url}
+                href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-400 transition-colors hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
-                aria-label={name}
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+                aria-label={`Follow ClutchD on ${name}`}
               >
-                {socialIcons[name]}
+                <Icon />
               </a>
             ))}
           </div>

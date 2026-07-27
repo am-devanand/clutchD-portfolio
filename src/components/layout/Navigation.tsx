@@ -10,57 +10,100 @@ export function Navigation() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 100);
+    const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(href + "/");
+
   return (
-    <header className="fixed left-0 right-0 top-0 z-40 hidden lg:block">
-      <nav
-        className={`mx-auto mt-4 w-max rounded-full border px-6 py-2.5 transition-all duration-300 ${
-          scrolled
-            ? "border-slate-200 bg-white/80 shadow-sm backdrop-blur-xl"
-            : "border-transparent"
+    <header className="sticky top-4 z-50 w-full px-4 md:px-8">
+      <div
+        className={`mx-auto flex h-[76px] max-w-7xl items-center justify-between rounded-full border px-6 lg:px-8 transition-all duration-300 ${
+          scrolled ? "glass-nav-scrolled" : "glass-nav"
         }`}
       >
-        <div className="flex items-center gap-8">
-          <Link href="/" className="text-lg font-semibold tracking-tight text-slate-900">
-            {site.name}
-          </Link>
+        {/* Logo */}
+        <Link
+          href="/"
+          className="flex items-center gap-2"
+          aria-label="ClutchD home"
+        >
+          <svg
+            width="32"
+            height="32"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="32" height="32" rx="8" fill="#2563eb" />
+            <path
+              d="M8 16h16M16 8v16"
+              stroke="white"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <circle cx="16" cy="16" r="4" fill="white" />
+          </svg>
+          <span className="text-lg font-bold tracking-tight text-slate-900">
+            ClutchD
+          </span>
+        </Link>
 
+        {/* Desktop nav links */}
+        <nav
+          className="hidden lg:flex lg:items-center lg:gap-6 xl:gap-8"
+          aria-label="Main navigation"
+        >
           {site.nav.map((item) => {
-            const isActive =
-              pathname === item.href || pathname.startsWith(item.href + "/");
+            const active = isActive(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`group relative text-sm transition-colors ${
-                  isActive
-                    ? "font-medium text-blue-600"
+                className={`group relative text-sm font-medium transition-colors ${
+                  active
+                    ? "text-blue-600"
                     : "text-slate-500 hover:text-slate-900"
                 }`}
-                aria-current={isActive ? "page" : undefined}
+                aria-current={active ? "page" : undefined}
               >
                 {item.label}
                 <span
-                  className="absolute -bottom-0.5 left-0 h-0.5 w-full origin-left scale-x-0 bg-blue-600 transition-transform duration-200 group-hover:scale-x-100"
-                  style={{ transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)" }}
+                  className="absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-blue-600 transition-transform duration-200 group-hover:scale-x-100"
+                  style={{
+                    transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+                  }}
+                  aria-hidden="true"
                 />
               </Link>
             );
           })}
+        </nav>
 
+        {/* CTA buttons */}
+        <div className="flex items-center gap-3">
+          <Link
+            href="/login"
+            className="rounded-full px-4 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            aria-label="Sign in to your account"
+          >
+            Sign In
+          </Link>
           <Link
             href="/solutions/customers"
-            className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-all duration-150 hover:scale-[1.02] hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-            style={{ transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)" }}
+            className="rounded-full bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-all duration-150 hover:bg-blue-700 hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            style={{
+              transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+            }}
+            aria-label="Get early access to ClutchD"
           >
-            Get Started
+            Get Early Access
           </Link>
         </div>
-      </nav>
+      </div>
     </header>
   );
 }
