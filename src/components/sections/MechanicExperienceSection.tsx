@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { Dashboard } from "@/components/dashboard/Dashboard";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
