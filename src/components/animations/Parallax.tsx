@@ -23,9 +23,12 @@ export function Parallax({
 
   const y = useTransform(scrollYProgress, [0, 1], [speed * 100, speed * -100]);
 
+  // MotionValue `y` from useTransform doesn't serialize server-side; suppressHydrationWarning to avoid mismatch
   return (
     <div ref={ref} className={`overflow-hidden ${className}`}>
-      <motion.div style={{ y }}>{children}</motion.div>
+      <motion.div style={{ y }} suppressHydrationWarning>
+        {children}
+      </motion.div>
     </div>
   );
 }

@@ -27,13 +27,13 @@ export function StatCounter({
         initial={{ opacity: 0, y: 10 }}
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.4, ease: "easeOut" }}
-        className="font-display text-3xl tracking-tight text-primary md:text-4xl"
+        className="text-3xl font-semibold tracking-tight text-primary md:text-4xl"
       >
         {prefix}
         {displayValue}
         {suffix}
       </motion.span>
-      <span className="text-xs text-text-muted md:text-sm">{label}</span>
+      <span className="text-xs text-slate-400 md:text-sm">{label}</span>
     </div>
   );
 }

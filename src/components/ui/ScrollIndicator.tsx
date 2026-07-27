@@ -10,10 +10,12 @@ export function ScrollIndicator() {
     restDelta: 0.001,
   });
 
+  // MotionValue `scaleX` doesn't serialize server-side; browser extensions may also inject attributes
   return (
     <motion.div
-      className="fixed left-0 top-0 z-50 h-[2px] origin-left bg-primary shadow-[0_0_8px_rgba(212,160,17,0.4)]"
+      className="fixed left-0 top-0 z-50 h-[2px] origin-left bg-primary shadow-[0_0_8px_rgba(37,99,235,0.4)]"
       style={{ scaleX }}
+      suppressHydrationWarning
     />
   );
 }

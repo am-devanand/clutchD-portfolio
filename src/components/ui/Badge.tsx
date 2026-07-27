@@ -9,11 +9,11 @@ interface BadgeProps {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  default: "bg-surface-elevated text-text-secondary border-border-subtle",
-  success: "bg-green-500/10 text-green-500 border-green-500/20",
-  warning: "bg-amber-500/10 text-amber-500 border-amber-500/20",
+  default: "bg-white text-slate-600 border-border-subtle",
+  success: "bg-green-50 text-green-600 border-green-200",
+  warning: "bg-amber-50 text-amber-600 border-amber-200",
   popular:
-    "bg-primary/15 text-primary border-primary/30 shadow-[0_0_12px_rgba(212,160,17,0.15)]",
+    "bg-blue-50 text-primary border-blue-200 shadow-[0_0_12px_rgba(37,99,235,0.1)]",
 };
 
 export function Badge({

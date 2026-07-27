@@ -13,7 +13,7 @@ export function GlassCard({
 }: GlassCardProps) {
   return (
     <div
-      className={`rounded-glass border border-border-subtle bg-surface/80 backdrop-blur-md ${hover ? "transition-all duration-250 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_4px_20px_rgba(212,160,17,0.08)]" : ""} ${className}`}
+      className={`rounded-card border border-border-subtle bg-white shadow-card ${hover ? "transition-all duration-250 hover:-translate-y-0.5 hover:shadow-card-hover" : ""} ${className}`}
     >
       {children}
     </div>

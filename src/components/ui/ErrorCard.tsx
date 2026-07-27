@@ -12,12 +12,12 @@ export function ErrorCard({
   onRetry,
 }: ErrorCardProps) {
   return (
-    <div className="mx-auto flex max-w-md flex-col items-center rounded-card border border-border-subtle bg-surface p-8 text-center">
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+    <div className="mx-auto flex max-w-md flex-col items-center rounded-card border border-border-subtle bg-white p-8 text-center">
+      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-primary">
         <span className="text-xl font-bold">!</span>
       </div>
-      <h3 className="font-display text-xl text-text-primary">{title}</h3>
-      <p className="mt-2 text-sm text-text-secondary">{message}</p>
+      <h3 className="text-xl font-semibold text-slate-900">{title}</h3>
+      <p className="mt-2 text-sm text-slate-500">{message}</p>
       {onRetry && (
         <button
           onClick={onRetry}

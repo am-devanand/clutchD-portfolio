@@ -15,11 +15,11 @@ const variantStyles: Record<ButtonVariant, string> = {
   primary:
     "bg-primary text-white hover:bg-primary-dark active:scale-[0.98]",
   secondary:
-    "border border-border-default text-text-primary hover:border-primary hover:text-primary active:scale-[0.98]",
+    "border border-border-default text-slate-700 hover:border-primary hover:text-primary active:scale-[0.98]",
   ghost:
-    "text-text-secondary hover:text-text-primary hover:bg-surface-elevated active:scale-[0.98]",
+    "text-slate-500 hover:text-slate-900 hover:bg-slate-50 active:scale-[0.98]",
   glass:
-    "backdrop-blur-md bg-white/5 border border-white/10 text-text-primary hover:bg-white/10 active:scale-[0.98]",
+    "bg-white/80 border border-border-subtle text-slate-700 hover:bg-slate-50 active:scale-[0.98]",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {

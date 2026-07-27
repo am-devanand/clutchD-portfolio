@@ -17,11 +17,11 @@ export function SectionHeading({
     <div
       className={`max-w-2xl ${align === "center" ? "mx-auto text-center" : "text-left"} ${className}`}
     >
-      <h2 className="font-display text-3xl italic tracking-tight text-text-primary md:text-4xl">
+      <h2 className="text-3xl font-semibold tracking-tight text-slate-900 md:text-4xl">
         {children}
       </h2>
       {subtitle && (
-        <p className="mt-3 text-base text-text-secondary md:text-lg">
+        <p className="mt-3 text-base text-slate-500 md:text-lg">
           {subtitle}
         </p>
       )}

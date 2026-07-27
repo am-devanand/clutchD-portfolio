@@ -2,10 +2,124 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GlassCard } from "@/components/ui/GlassCard";
-import { TagChip } from "@/components/ui/TagChip";
-import { products } from "@/data/products";
-import { wholesaleTiers, wholesaleCategories } from "@/data/wholesale";
 import { StaggerReveal } from "@/components/animations/StaggerReveal";
+
+const products = [
+  {
+    id: "p1",
+    name: "Brake Pad Set — Ceramic",
+    oem: "BPS-4401-C",
+    price: 2499,
+    currency: "₹",
+    delivery: "2-4 hrs",
+    inStock: true,
+    category: "Brakes",
+  },
+  {
+    id: "p2",
+    name: "Oil Filter — Premium",
+    oem: "OF-8829-P",
+    price: 599,
+    currency: "₹",
+    delivery: "1-2 hrs",
+    inStock: true,
+    category: "Filters",
+  },
+  {
+    id: "p3",
+    name: "Spark Plug Set Iridium",
+    oem: "SP-6614-I",
+    price: 1899,
+    currency: "₹",
+    delivery: "3-5 hrs",
+    inStock: true,
+    category: "Electrical",
+  },
+  {
+    id: "p4",
+    name: "Battery — 12V 60Ah",
+    oem: "BT-560-12V",
+    price: 5499,
+    currency: "₹",
+    delivery: "2-3 hrs",
+    inStock: true,
+    category: "Electrical",
+  },
+  {
+    id: "p5",
+    name: "Shock Absorber Set",
+    oem: "SA-4022-R",
+    price: 8999,
+    currency: "₹",
+    delivery: "4-6 hrs",
+    inStock: false,
+    category: "Suspension",
+  },
+  {
+    id: "p6",
+    name: "Air Filter — High Flow",
+    oem: "AF-7712-H",
+    price: 1299,
+    currency: "₹",
+    delivery: "1-2 hrs",
+    inStock: true,
+    category: "Filters",
+  },
+  {
+    id: "p7",
+    name: "Timing Belt Kit",
+    oem: "TB-3309-K",
+    price: 4499,
+    currency: "₹",
+    delivery: "5-8 hrs",
+    inStock: true,
+    category: "Engine",
+  },
+  {
+    id: "p8",
+    name: "Wiper Blade Set",
+    oem: "WB-2211-S",
+    price: 799,
+    currency: "₹",
+    delivery: "1 hr",
+    inStock: true,
+    category: "Accessories",
+  },
+  {
+    id: "p9",
+    name: "Headlight Assembly — LED",
+    oem: "HL-9080-L",
+    price: 6999,
+    currency: "₹",
+    delivery: "3-5 hrs",
+    inStock: true,
+    category: "Electrical",
+  },
+  {
+    id: "p10",
+    name: "Radiator Coolant 5L",
+    oem: "RC-5500-C",
+    price: 1499,
+    currency: "₹",
+    delivery: "2 hrs",
+    inStock: true,
+    category: "Engine",
+  },
+];
+
+const wholesaleTiers = [
+  { minQty: 10, maxQty: 49, discountPercent: 15, label: "Starter" },
+  { minQty: 50, maxQty: 199, discountPercent: 25, label: "Volume" },
+  { minQty: 200, maxQty: null, discountPercent: 40, label: "Enterprise" },
+];
+
+const wholesaleCategories = [
+  { id: "brakes", label: "Brakes", retailPrice: 2499, wholesalePrice: 1874 },
+  { id: "filters", label: "Filters", retailPrice: 599, wholesalePrice: 449 },
+  { id: "electrical", label: "Electrical", retailPrice: 1899, wholesalePrice: 1424 },
+  { id: "suspension", label: "Suspension", retailPrice: 8999, wholesalePrice: 6749 },
+  { id: "engine", label: "Engine", retailPrice: 4499, wholesalePrice: 3374 },
+];
 
 export const metadata: Metadata = {
   title: "Parts Marketplace — ClutchD",

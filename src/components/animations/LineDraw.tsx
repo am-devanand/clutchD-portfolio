@@ -24,7 +24,7 @@ export function LineDraw({
       transition={{
         delay,
         duration,
-        ease: [0.16, 1, 0.3, 1],
+        ease: [0.16, 1, 0.3, 1] as const,
       }}
       style={{ originX: 0, originY: 0 }}
       className={`bg-primary/60 ${direction === "horizontal" ? "h-px w-full" : "w-px"} ${className}`}

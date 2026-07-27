@@ -2,14 +2,64 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GlassCard } from "@/components/ui/GlassCard";
-import { Button } from "@/components/ui/Button";
 import { StaggerReveal } from "@/components/animations/StaggerReveal";
-import {
-  marketStats,
-  tractionMetrics,
-  competitivePositioning,
-  team,
-} from "@/data/investor";
+
+const marketStats = [
+  { value: "1.2B", label: "Vehicles worldwide" },
+  { value: "$700B+", label: "Auto repair market" },
+  { value: "90%", label: "Shops are independent" },
+];
+
+const tractionMetrics = {
+  revenueGrowth: "3x YoY",
+  activeMechanics: "2,500+",
+  citiesCovered: "200+",
+  completedServices: "10,000+",
+};
+
+const competitivePositioning = [
+  {
+    competitor: "Generalist platforms (TaskRabbit, Thumbtack)",
+    advantage:
+      "Automotive-specific — mechanics aren't 'handymen.' Every feature is built for the workflow of vehicle service.",
+  },
+  {
+    competitor: "Legacy booking tools",
+    advantage:
+      "Built for the full workflow, not generic e-commerce. Booking, parts, payments, and management in one system.",
+  },
+  {
+    competitor: "Parts-only marketplaces (RockAuto)",
+    advantage:
+      "Bookings + parts in one ecosystem. Parts arrive before the car does because they're ordered as part of the service.",
+  },
+  {
+    competitor: "Fleet-only software (Samsara)",
+    advantage:
+      "Multi-sided platform — drivers, mechanics, garages, and fleets on a single network. Data flows across all sides.",
+  },
+];
+
+const team = [
+  {
+    name: "Dharaneesh U",
+    title: "Founder & CEO",
+    background:
+      "Built the first version of ClutchD after watching a mechanic drive 40 km on a Sunday to help a stranded student — and refuse payment.",
+  },
+  {
+    name: "Dev Anand S",
+    title: "Co-Founder & CTO",
+    background:
+      "Architected the real-time matching engine and marketplace infrastructure. Previously built large-scale distributed systems.",
+  },
+  {
+    name: "Harikrishnan V",
+    title: "Lead Engineer",
+    background:
+      "Owns the driver and mechanic booking pipeline. Focus on reliability, latency, and developer experience.",
+  },
+];
 
 export const metadata: Metadata = {
   title: "Investors — ClutchD",

@@ -34,17 +34,17 @@ export function TimelineNode({
             stiffness: 200,
             damping: 15,
           }}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary bg-background text-sm font-medium text-primary"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary bg-white text-sm font-medium text-primary"
         >
           {number}
         </motion.div>
         {index < 2 && (
-          <div className="mt-1 h-full w-px bg-border-default" />
+          <div className="mt-1 h-full w-px bg-slate-200" />
         )}
       </div>
       <div className="pb-12">
-        <h3 className="font-display text-lg text-text-primary">{title}</h3>
-        <p className="mt-1 text-sm leading-relaxed text-text-secondary">
+        <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
+        <p className="mt-1 text-sm leading-relaxed text-slate-600">
           {description}
         </p>
       </div>
