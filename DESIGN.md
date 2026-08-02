@@ -139,6 +139,15 @@ All spacing derives from a base of **4px**.
 - **Accessibility:** Whole card clickable when linked, aria-label
 - **Motion:** Hover lift 200ms cubic-bezier(0.16, 1, 0.3, 1)
 
+### Ecosystem Radial (Instrument)
+
+The ecosystem module map reads as a **precision instrument**, not a diagram:
+- **Hub (gauge face):** crisp white face on slate-50 canvas, hairline bezel ring, inner scale ring, 12 hairline tick marks (major every 60°, aligned to modules), "ClutchD" wordmark + mono sub-caption, live LED status dot. Subtle radial white→slate-50 face gradient for instrument depth — the one focal object, so it carries dimension.
+- **Orbit:** two hairline concentric rings (module radius + inner scale) at slate-300/200, low opacity — structure, not decoration.
+- **Nodes (dials):** flat white circles, hairline `border-slate-200`, stroke icon + label. Active: `border-blue-500`, icon/label blue-600, 1–2px lift. Non-active dim to opacity-40 when another is selected.
+- **Connectors (routes):** 1px hairline slate-300 from hub edge to node edge. Active route strokes blue-500 and carries a **data pulse** (small blue dot traveling node→hub).
+- **Detail readout:** single stable Double-Bezel panel below the radial, `role="status"` `aria-live="polite"`, with mono `MODULE 0N` index + icon chip + title + open link + description + highlight pills. Crossfades via AnimatePresence.
+
 ### Dashboard Panel
 
 - **Structure:** Full-height container with surface bg, internal chrome (title bar with view name + status dot + action icons)
@@ -211,6 +220,9 @@ Hero dashboard starts in ambient auto-demo state. IntersectionObserver triggers 
 | Map markers | Pulse ring |
 | Progress bars | Animate width on entry |
 | CTA arrows | Translate 4px right on hover |
+| Route draw (ecosystem) | Connectors stroke-dashoffset from 0→1 on scroll entry, staggered 80ms |
+| Data pulse (ecosystem) | Small blue dot travels node→hub along the active route, 700ms, repeat with delay; only on the hovered route |
+| Hub LED (ecosystem) | Status dot pulses blue while a module is inspected, then settles steady |
 
 ### Rules
 - Only animate `transform` and `opacity`. Never layout properties.

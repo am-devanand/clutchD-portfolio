@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { MotionConfig } from "motion/react";
 import { Navigation } from "@/components/layout/Navigation";
 import { NavigationMobile } from "@/components/layout/NavigationMobile";
 import { Footer } from "@/components/layout/Footer";
 import { LoadingIntro } from "@/components/loading/LoadingIntro";
+import { ReactScan } from "@/components/dev/ReactScan";
 import "./globals.css";
 
 const inter = Inter({
@@ -39,8 +41,18 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable}`}>
+      <head>
+        {process.env.NODE_ENV === "development" && (
+          <Script
+            src="//unpkg.com/react-grab/dist/index.global.js"
+            crossOrigin="anonymous"
+            strategy="beforeInteractive"
+          />
+        )}
+      </head>
       <body className="min-h-screen bg-background text-text-primary antialiased">
         <MotionConfig reducedMotion="user">
+          <ReactScan />
           <LoadingIntro />
           <Navigation />
           <NavigationMobile />

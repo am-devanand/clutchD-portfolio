@@ -1,164 +1,543 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, MotionConfig, useReducedMotion } from "motion/react";
+import Link from "next/link";
 import { EASE } from "@/lib/motion";
 
-// ── Types ──
+/* ─────────────────────────────────────────────────────────────
+   Radial geometry — single source of truth.
+   All values are percentages of the (always-square) container,
+   so the layout stays perfectly symmetrical at every size with
+   zero hardcoded pixel offsets. They are also exposed as CSS
+   custom properties for the stylesheet layer below.
+   ───────────────────────────────────────────────────────────── */
+
+const MODULE_COUNT = 6;
+const STEP_ANGLE = 360 / MODULE_COUNT; // 60°
+const RADIUS = 36; // % of container: center → node-center distance
+const NODE_SIZE = 19; // % of container: outer node diameter
+const CENTER_SIZE = NODE_SIZE * 1.25; // 25% larger than outer nodes
+const LINE_COLOR = "var(--color-slate-300)";
+const ANIMATION_DURATION = "0.6s";
+
+const RADIAL_VARS = {
+  "--radius": `${RADIUS}%`,
+  "--node-size": `${NODE_SIZE}%`,
+  "--center-size": `${CENTER_SIZE}%`,
+  "--line-color": LINE_COLOR,
+  "--animation-duration": ANIMATION_DURATION,
+} as React.CSSProperties;
+
+/** Polar position for module index i. Angle 0° = top, clockwise. */
+const polar = (i: number) => {
+  const rad = ((i * STEP_ANGLE - 90) * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  return {
+    /** Node-center X, in % of container */
+    x: 50 + RADIUS * cos,
+    /** Node-center Y, in % of container */
+    y: 50 + RADIUS * sin,
+    cos,
+    sin,
+  };
+};
+
+/* ── Module icons (stroke-based, consistent 1.5px weight) ── */
+
+function IconCar() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+      <path d="M19 17h2v-3.5a1 1 0 0 0-.1-.4l-1.6-4.1A2 2 0 0 0 17.5 8H6.5a2 2 0 0 0-1.8 1.1l-1.6 4a1 1 0 0 0-.1.4V17h2" />
+      <path d="M5 17H3v-3l1-3h16l1 3v3h-2" />
+      <circle cx="7.5" cy="17" r="1.5" />
+      <circle cx="16.5" cy="17" r="1.5" />
+      <path d="M7.5 13h9" />
+    </svg>
+  );
+}
+
+function IconWrench() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+    </svg>
+  );
+}
+
+function IconGarage() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+      <path d="M3 21h18" />
+      <path d="M5 21V7l7-4 7 4v14" />
+      <path d="M9 21v-4h6v4" />
+      <path d="M9 11h.01M15 11h.01M9 14h.01M15 14h.01" />
+    </svg>
+  );
+}
+
+function IconFleet() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+      <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+      <path d="M15 18H9" />
+      <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+      <circle cx="17" cy="18" r="2" />
+      <circle cx="7" cy="18" r="2" />
+    </svg>
+  );
+}
+
+function IconMarketplace() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+      <path d="M3 6h18" />
+      <path d="M16 10a4 4 0 0 1-8 0" />
+    </svg>
+  );
+}
+
+function IconAdmin() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  );
+}
+
+const ROLE_ICONS: Record<string, React.ReactNode> = {
+  drivers: <IconCar />,
+  mechanics: <IconWrench />,
+  garages: <IconGarage />,
+  fleets: <IconFleet />,
+  marketplace: <IconMarketplace />,
+  admin: <IconAdmin />,
+};
+
+const ROLE_INDEX: Record<string, string> = {
+  drivers: "01",
+  mechanics: "02",
+  garages: "03",
+  fleets: "04",
+  marketplace: "05",
+  admin: "06",
+};
+
+/* ── Types & data ── */
 
 interface RoleInfo {
   id: string;
   name: string;
-  /** SVG viewBox X coordinate (viewBox 0–100) */
-  cx: number;
-  /** SVG viewBox Y coordinate (viewBox 0–100) */
-  cy: number;
   description: string;
   highlights: string[];
-  /** Which edge the hover card anchors to */
-  cardSide: "top" | "right" | "bottom" | "left";
+  /** Internal route; omitted for modules with no page (Admin). */
+  href?: string;
 }
-
-// ── Data ──
 
 const ROLES: RoleInfo[] = [
   {
     id: "drivers",
     name: "Drivers",
-    cx: 50,
-    cy: 14,
+    href: "/solutions/customers",
     description: "Find, book, and track automotive services — all from one place.",
-    highlights: [
-      "Book & track services",
-      "Digital service history",
-      "Nearby garage finder",
-    ],
-    cardSide: "bottom",
+    highlights: ["Book & track services", "Digital service history", "Nearby garage finder"],
   },
   {
     id: "mechanics",
     name: "Mechanics",
-    cx: 77,
-    cy: 27,
+    href: "/solutions/mechanics",
     description: "Streamline diagnostics, repairs, and customer communication.",
-    highlights: [
-      "Job intake & diagnostics",
-      "Parts ordering",
-      "Customer portal",
-    ],
-    cardSide: "left",
+    highlights: ["Job intake & diagnostics", "Parts ordering", "Customer portal"],
   },
   {
     id: "garages",
     name: "Garages",
-    cx: 77,
-    cy: 73,
+    href: "/solutions/garages",
     description: "Run your shop with intelligent scheduling and team tools.",
-    highlights: [
-      "Appointment scheduling",
-      "Shift planning",
-      "Revenue analytics",
-    ],
-    cardSide: "left",
+    highlights: ["Appointment scheduling", "Shift planning", "Revenue analytics"],
   },
   {
     id: "fleets",
     name: "Fleets",
-    cx: 50,
-    cy: 86,
+    href: "/solutions/fleet",
     description: "Keep your fleet moving with predictive maintenance.",
-    highlights: [
-      "Vehicle tracking",
-      "Maintenance scheduling",
-      "Fuel & cost reports",
-    ],
-    cardSide: "top",
+    highlights: ["Vehicle tracking", "Maintenance scheduling", "Fuel & cost reports"],
   },
   {
     id: "marketplace",
     name: "Marketplace",
-    cx: 23,
-    cy: 73,
+    href: "/marketplace",
     description: "Source parts from verified suppliers at scale.",
-    highlights: [
-      "OEM & aftermarket parts",
-      "Verified suppliers",
-      "Bulk pricing",
-    ],
-    cardSide: "right",
+    highlights: ["OEM & aftermarket parts", "Verified suppliers", "Bulk pricing"],
   },
   {
     id: "admin",
     name: "Admin",
-    cx: 23,
-    cy: 27,
     description: "Manage users, roles, commissions, and platform analytics.",
-    highlights: [
-      "User & role management",
-      "Commission engine",
-      "Analytics dashboard",
-    ],
-    cardSide: "right",
+    highlights: ["User & role management", "Commission engine", "Analytics dashboard"],
   },
 ];
 
-// ── Particle animation styles ──
+/* ── Detail panel (single stable card below the radial) ── */
 
-const PARTICLE_STYLES = `
-@keyframes particle-flow {
-  from { transform: translate(0, 0); opacity: 0.8; }
-  to { transform: translate(var(--tx), var(--ty)); opacity: 0; }
-}
-.particle-dot {
-  animation: particle-flow 2.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-  will-change: transform;
-}
-`;
-
-// ── Hover Card ──
-
-function RoleCard({ role }: { role: RoleInfo }) {
-  const positions: Record<string, React.CSSProperties> = {
-    bottom: { top: "calc(100% + 12px)", left: "50%", transform: "translateX(-50%)" },
-    top: { bottom: "calc(100% + 12px)", left: "50%", transform: "translateX(-50%)" },
-    left: { right: "calc(100% + 12px)", top: "50%", transform: "translateY(-50%)" },
-    right: { left: "calc(100% + 12px)", top: "50%", transform: "translateY(-50%)" },
-  };
-
+function RoleDetailPanel({ role }: { role: RoleInfo }) {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.92 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.92 }}
-      transition={{ duration: 0.2, ease: EASE }}
-      className="absolute z-20 w-56 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
-      style={positions[role.cardSide]}
+      key={role.id}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ duration: 0.25, ease: EASE }}
+      className="flex h-full w-full items-center gap-4"
     >
-      <p className="text-sm font-medium text-slate-900">{role.name}</p>
-      <p className="mt-1 text-xs leading-relaxed text-slate-500">
-        {role.description}
-      </p>
-      <ul className="mt-2 space-y-1">
-        {role.highlights.map((h) => (
-          <li key={h} className="flex items-start gap-1.5 text-xs text-slate-600">
-            <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-blue-500" />
-            {h}
-          </li>
-        ))}
-      </ul>
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500">
+        {ROLE_ICONS[role.id]}
+      </div>
+
+      <div className="min-w-0 flex-1">
+        <p className="mb-1 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-slate-400">
+          Module {ROLE_INDEX[role.id]}
+        </p>
+        <div className="flex items-center gap-2">
+          <h3 className="text-sm font-medium text-slate-900">{role.name}</h3>
+          {role.href && (
+            <Link
+              href={role.href}
+              className="text-xs font-medium text-blue-600 transition-colors hover:text-blue-700"
+              aria-label={`Open ${role.name} page`}
+            >
+              Open page →
+            </Link>
+          )}
+        </div>
+        <p className="mt-0.5 truncate text-xs leading-relaxed text-slate-500">
+          {role.description}
+        </p>
+        <ul className="mt-2 flex flex-wrap gap-1.5">
+          {role.highlights.map((h) => (
+            <li
+              key={h}
+              className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[0.6875rem] font-medium text-slate-600"
+            >
+              {h}
+            </li>
+          ))}
+        </ul>
+      </div>
     </motion.div>
   );
 }
 
-// ── Section ──
+/* ── Hub gauge face (instrument dial center) ── */
 
-export function EcosystemSection() {
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+function HubFace({ inspecting }: { inspecting: boolean }) {
+  const reducedMotion = useReducedMotion();
+  const ticks = Array.from({ length: 12 }, (_, k) => {
+    const major = k % 2 === 0;
+    const angle = ((k * 30 - 90) * Math.PI) / 180;
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    const r1 = major ? 40 : 43;
+    return (
+      <line
+        key={k}
+        x1={50 + cos * r1}
+        y1={50 + sin * r1}
+        x2={50 + cos * 46.5}
+        y2={50 + sin * 46.5}
+        stroke={major ? "var(--color-slate-400)" : "var(--color-slate-300)"}
+        strokeWidth={major ? 1 : 0.5}
+        strokeLinecap="round"
+      />
+    );
+  });
 
   return (
-    <section className="relative overflow-hidden bg-slate-50 py-24">
-      <style>{PARTICLE_STYLES}</style>
+    <div className="relative flex h-full w-full flex-col items-center justify-center rounded-full border border-slate-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+      <svg
+        viewBox="0 0 100 100"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        aria-hidden="true"
+      >
+        <circle cx="50" cy="50" r="47.5" fill="none" stroke="var(--color-slate-200)" strokeWidth="0.5" />
+        <circle cx="50" cy="50" r="34" fill="none" stroke="var(--color-slate-200)" strokeWidth="0.5" strokeDasharray="1.5 2.5" />
+        {ticks}
+      </svg>
 
+      <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-slate-900">
+        ClutchD
+      </span>
+      <span className="font-mono text-[0.5rem] uppercase tracking-[0.18em] text-slate-400">
+        Connected
+      </span>
+      <span className="relative mt-1.5 flex h-1.5 w-1.5">
+        {inspecting && !reducedMotion && (
+          <motion.span
+            className="absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-60"
+            aria-hidden="true"
+            animate={{ scale: [1, 2.2], opacity: [0.6, 0] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
+          />
+        )}
+        <span
+          className={`relative inline-flex h-1.5 w-1.5 rounded-full transition-colors duration-200 ${inspecting ? "bg-blue-500" : "bg-slate-300"}`}
+        />
+      </span>
+    </div>
+  );
+}
+
+/* ── Radial visualization (desktop / tablet) ── */
+
+function RadialVisualization() {
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const reducedMotion = useReducedMotion();
+  const activeRole = ROLES.find((r) => r.id === hoveredId) ?? null;
+
+  const handleEnter = (id: string) => setHoveredId(id);
+  const handleLeave = () => setHoveredId(null);
+
+  return (
+    <div className="relative">
+      <div
+        className="relative mx-auto aspect-square w-full max-w-2xl lg:max-w-xl"
+        style={RADIAL_VARS}
+        role="navigation"
+        aria-label="ClutchD ecosystem modules"
+      >
+        {/* ── Light pool behind the radial (DESIGN.md §7 instrument) ── */}
+        <div
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+          style={{ width: `${RADIUS * 2.4}%`, height: `${RADIUS * 2.4}%` }}
+          aria-hidden="true"
+        >
+          <div className="h-full w-full rounded-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.9)_0%,transparent_62%)]" />
+        </div>
+
+        {/* ── Connector lines + orbit ring (hairline, instrument-stroke) ── */}
+        <svg
+          viewBox="0 0 100 100"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          aria-hidden="true"
+        >
+          {/* Dual orbit rings: outer at module radius, inner dashed scale ring */}
+          <circle
+            cx="50"
+            cy="50"
+            r={RADIUS}
+            fill="none"
+            stroke="var(--color-slate-300)"
+            strokeWidth="0.5"
+            opacity="0.4"
+          />
+          <circle
+            cx="50"
+            cy="50"
+            r={RADIUS * 0.66}
+            fill="none"
+            stroke="var(--color-slate-300)"
+            strokeWidth="0.5"
+            strokeDasharray="1.5 2.5"
+            opacity="0.35"
+          />
+
+          {ROLES.map((role, i) => {
+            const { x, y, cos, sin } = polar(i);
+            // Start at the edge of the center circle, end at the edge of the node.
+            const x1 = 50 + cos * (CENTER_SIZE / 2);
+            const y1 = 50 + sin * (CENTER_SIZE / 2);
+            const x2 = x - cos * (NODE_SIZE / 2);
+            const y2 = y - sin * (NODE_SIZE / 2);
+            const isActive = hoveredId === role.id;
+
+            return (
+              <motion.g key={role.id}>
+                <motion.line
+                  x1={x1}
+                  y1={y1}
+                  x2={x2}
+                  y2={y2}
+                  stroke={isActive ? "var(--color-blue-500)" : LINE_COLOR}
+                  strokeWidth={isActive ? 1.25 : 1}
+                  strokeLinecap="round"
+                  strokeOpacity={isActive ? 0.7 : hoveredId ? 0.12 : 0.3}
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  whileInView={{ pathLength: 1, opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: 0.6,
+                    ease: EASE,
+                    delay: 0.2 + i * 0.08,
+                  }}
+                />
+                {isActive && !reducedMotion && (
+                  <motion.circle
+                    r="1.2"
+                    fill="var(--color-blue-500)"
+                    initial={{ offsetDistance: "0%" }}
+                    animate={{ offsetDistance: "100%" }}
+                    transition={{ duration: 0.7, ease: "linear", repeat: Infinity, repeatDelay: 0.35 }}
+                    style={{ offsetPath: `path("M ${x2} ${y2} L ${x1} ${y1}")` }}
+                  />
+                )}
+              </motion.g>
+            );
+          })}
+        </svg>
+
+        {/* ── Center node: instrument gauge hub ── */}
+        <div
+          className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2"
+          style={{ width: "var(--center-size)", height: "var(--center-size)" }}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.6 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, ease: EASE, delay: 0.1 }}
+            className="h-full w-full"
+          >
+            <HubFace inspecting={hoveredId !== null} />
+          </motion.div>
+        </div>
+
+        {/* ── Module nodes: flat white, hairline border, blue only when active ── */}
+        {ROLES.map((role, i) => {
+          const { x, y } = polar(i);
+          const isActive = hoveredId === role.id;
+          const isDimmed = hoveredId !== null && !isActive;
+
+          const nodeClasses = `flex h-full w-full flex-col items-center justify-center gap-1.5 rounded-full border bg-white px-1 text-center transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            isActive
+              ? "-translate-y-0.5 scale-[1.02] border-blue-500 shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
+              : "border-slate-200 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+          } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50`;
+
+          return (
+            <div
+              key={role.id}
+              className={`absolute -translate-x-1/2 -translate-y-1/2 transition-opacity duration-200 ${isDimmed ? "opacity-40" : "opacity-100"}`}
+              style={{ left: `${x}%`, top: `${y}%`, width: "var(--node-size)", height: "var(--node-size)" }}
+              onMouseEnter={() => handleEnter(role.id)}
+              onMouseLeave={handleLeave}
+              onFocus={() => handleEnter(role.id)}
+              onBlur={handleLeave}
+            >
+              {role.href ? (
+                <Link
+                  href={role.href}
+                  className={nodeClasses}
+                  aria-label={`${role.name} — learn more`}
+                >
+                  <span className={`transition-colors duration-200 ${isActive ? "text-blue-600" : "text-slate-500"}`}>
+                    {ROLE_ICONS[role.id]}
+                  </span>
+                  <span className={`text-xs font-medium leading-none tracking-wide transition-colors duration-200 md:text-[0.75rem] ${isActive ? "text-blue-700" : "text-slate-700"}`}>
+                    {role.name}
+                  </span>
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  className={nodeClasses}
+                  aria-label={`${role.name} — platform module`}
+                >
+                  <span className={`transition-colors duration-200 ${isActive ? "text-blue-600" : "text-slate-500"}`}>
+                    {ROLE_ICONS[role.id]}
+                  </span>
+                  <span className={`text-xs font-medium leading-none tracking-wide transition-colors duration-200 md:text-[0.75rem] ${isActive ? "text-blue-700" : "text-slate-700"}`}>
+                    {role.name}
+                  </span>
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* ── Single stable detail panel below the radial (Double-Bezel per DESIGN.md §7) ── */}
+      <div
+        className="relative mx-auto mt-10 w-full max-w-xl"
+        role="status"
+        aria-live="polite"
+      >
+        <div className="rounded-2xl border border-slate-200 bg-slate-100/50 p-1">
+          <div className="min-h-[7.5rem] rounded-xl bg-white p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] sm:p-5">
+            <AnimatePresence mode="wait" initial={false}>
+              {activeRole ? (
+                <RoleDetailPanel key={activeRole.id} role={activeRole} />
+              ) : (
+                <motion.p
+                  key="idle"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.25, ease: EASE }}
+                  className="flex h-full w-full items-center justify-center text-sm text-slate-400"
+                >
+                  Hover a module to explore its role.
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Mobile: 2-column grid, center card first, no absolute positioning ── */
+
+function MobileRoleCard({ role }: { role: RoleInfo }) {
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+      <p className="flex items-center gap-2 text-sm font-medium text-slate-900">
+        <span className="text-slate-500">{ROLE_ICONS[role.id]}</span>
+        {role.name}
+      </p>
+      <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{role.description}</p>
+      <ul className="mt-2.5 space-y-1.5">
+        {role.highlights.map((h) => (
+          <li key={h} className="flex items-start gap-1.5 text-xs text-slate-600">
+            <span className="mt-[5px] h-1 w-1 shrink-0 rounded-full bg-slate-300" />
+            {h}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function MobileGrid() {
+  return (
+    <div className="mt-12 grid grid-cols-2 gap-3 px-6 sm:gap-4 md:hidden">
+      {/* Center hub appears first, spans the full grid width */}
+      <div className="col-span-2 flex justify-center">
+        <div className="flex h-20 w-20 flex-col items-center justify-center rounded-full border border-slate-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+          <span className="text-[0.625rem] font-semibold uppercase tracking-[0.08em] text-slate-900">
+            ClutchD
+          </span>
+          <span className="font-mono text-[0.4375rem] uppercase tracking-[0.18em] text-slate-400">
+            Connected
+          </span>
+        </div>
+      </div>
+
+      {ROLES.map((role) => (
+        <MobileRoleCard key={role.id} role={role} />
+      ))}
+    </div>
+  );
+}
+
+/* ── Section ── */
+
+export function EcosystemSection() {
+  return (
+    <section className="relative overflow-hidden bg-slate-50 py-24">
       {/* ── Title ── */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
@@ -167,155 +546,27 @@ export function EcosystemSection() {
         transition={{ duration: 0.6, ease: EASE }}
         className="mx-auto max-w-[1200px] px-6"
       >
+        <p className="mb-3 text-[0.6875rem] font-medium uppercase tracking-[0.15em] text-blue-600">
+          The ecosystem
+        </p>
         <h2 className="text-left text-[clamp(2rem,3.5vw,4rem)] font-medium leading-[1.1] tracking-[-0.02em] text-slate-900">
           One platform. Every role.
         </h2>
+        <p className="mt-4 max-w-md text-left text-base leading-relaxed text-slate-500">
+          Every part of the automotive journey — connected through a single,
+          unified system.
+        </p>
       </motion.div>
 
-      {/* ── Desktop: network visualization ── */}
-      <div className="relative mt-16 hidden md:block">
-        <div className="relative mx-auto max-w-2xl lg:max-w-xl aspect-square">
-          {/* Connection lines SVG */}
-          <svg
-            viewBox="0 0 100 100"
-            className="absolute inset-0 h-full w-full"
-            aria-hidden="true"
-          >
-            {ROLES.map((role) => (
-              <motion.line
-                key={role.id}
-                x1={50}
-                y1={50}
-                x2={role.cx}
-                y2={role.cy}
-                stroke="var(--color-slate-200)"
-                strokeWidth="1.5"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, ease: EASE, delay: 0.2 }}
-              />
-            ))}
-
-            {/* Particle dots flowing along each line */}
-            {ROLES.flatMap((role) =>
-              [0, 1, 2].map((i) => (
-                <circle
-                  key={`${role.id}-p-${i}`}
-                  cx="50"
-                  cy="50"
-                  r="1.5"
-                  fill="var(--color-blue-300)"
-                  opacity="0.8"
-                  className="particle-dot"
-                  style={{
-                    "--tx": `${role.cx - 50}`,
-                    "--ty": `${role.cy - 50}`,
-                    animationDelay: `${i * 0.7}s`,
-                    animationDuration: `${2.5 + i * 0.25}s`,
-                  } as React.CSSProperties}
-                />
-              )),
-            )}
-          </svg>
-
-          {/* ── Center node ── */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: EASE, delay: 0.1 }}
-            className="absolute left-1/2 top-1/2 z-10 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary shadow-[0_0_24px_rgba(37,99,235,0.15)] md:h-32 md:w-32"
-          >
-            <span className="text-sm font-semibold tracking-wide text-white md:text-base">
-              ClutchD
-            </span>
-          </motion.div>
-
-          {/* ── Role nodes ── */}
-          {ROLES.map((role, index) => (
-            <motion.div
-              key={role.id}
-              initial={{ opacity: 0, scale: 0 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.4,
-                ease: EASE,
-                delay: 0.25 + index * 0.08,
-              }}
-              className="absolute"
-              style={{
-                left: `${role.cx}%`,
-                top: `${role.cy}%`,
-                transform: "translate(-50%, -50%)",
-              }}
-              onMouseEnter={() => setHoveredId(role.id)}
-              onMouseLeave={() => setHoveredId(null)}
-              onFocus={() => setHoveredId(role.id)}
-              onBlur={() => setHoveredId(null)}
-              tabIndex={0}
-              role="button"
-              aria-label={`Ecosystem role: ${role.name}`}
-            >
-              {/* Node circle */}
-              <div className="flex h-20 w-20 cursor-default items-center justify-center rounded-full border border-slate-200 bg-white text-center text-xs font-medium leading-tight text-slate-700 shadow-sm transition-shadow hover:shadow-md md:h-28 md:w-28 md:text-sm">
-                {role.name}
-              </div>
-
-              {/* Hover card */}
-              <AnimatePresence>
-                {hoveredId === role.id && <RoleCard role={role} />}
-              </AnimatePresence>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-
-      {/* ── Mobile: vertical card stack ── */}
-      <div className="mt-12 space-y-4 px-6 md:hidden">
-        {/* Central brand */}
-        <div className="flex justify-center pb-2">
-          <motion.div
-            initial={{ opacity: 0, scale: 0 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: EASE }}
-            className="flex h-20 w-20 items-center justify-center rounded-full bg-primary shadow-[0_0_20px_rgba(37,99,235,0.12)]"
-          >
-            <span className="text-xs font-semibold tracking-wide text-white">
-              ClutchD
-            </span>
-          </motion.div>
+      {/* ── Desktop / tablet: radial visualization ── */}
+      <MotionConfig reducedMotion="user">
+        <div className="relative mt-16 hidden md:block">
+          <RadialVisualization />
         </div>
 
-        {ROLES.map((role, index) => (
-          <motion.div
-            key={role.id}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, ease: EASE, delay: index * 0.06 }}
-            className="rounded-xl border border-slate-200 bg-white p-4"
-          >
-            <p className="text-sm font-medium text-slate-900">{role.name}</p>
-            <p className="mt-1 text-xs leading-relaxed text-slate-500">
-              {role.description}
-            </p>
-            <ul className="mt-2 space-y-1">
-              {role.highlights.map((h) => (
-                <li
-                  key={h}
-                  className="flex items-start gap-1.5 text-xs text-slate-600"
-                >
-                  <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-blue-500" />
-                  {h}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        ))}
-      </div>
+        {/* ── Mobile: responsive grid ── */}
+        <MobileGrid />
+      </MotionConfig>
     </section>
   );
 }
