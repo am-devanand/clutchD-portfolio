@@ -12,7 +12,7 @@ export function MechanicView() {
         {/* Top bar */}
         <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
           <div>
-            <span className="font-semibold text-slate-900">Today's Jobs</span>
+            <span className="font-semibold text-slate-900">Today&apos;s Jobs</span>
             <span className="ml-2 text-xs text-slate-400">{jobs.length} jobs</span>
           </div>
           <div className="flex items-center gap-3 text-xs">
@@ -27,13 +27,13 @@ export function MechanicView() {
         </div>
 
         {/* Stats row */}
-        <div className="grid grid-cols-3 gap-px bg-slate-100">
+        <div className="grid grid-cols-3 gap-0 overflow-hidden rounded-xl border border-border-default">
           {[
             { label: "Today's Earnings", value: "₹3,450", change: "+12%" },
             { label: "Jobs Completed", value: "7", change: "+3 vs yesterday" },
             { label: "Rating", value: "4.8 ★", change: "98% satisfaction" },
-          ].map((stat) => (
-            <div key={stat.label} className="bg-white px-4 py-3">
+          ].map((stat, index) => (
+            <div key={stat.label} className={`border border-border-default bg-white p-4 border-b-0 ${index < 2 ? 'border-r border-border-default' : 'border-r-0'}`}>
               <div className="text-xs text-slate-400">{stat.label}</div>
               <div className="mt-0.5 text-lg font-semibold text-slate-900">{stat.value}</div>
               <div className="text-[10px] text-green-600">{stat.change}</div>

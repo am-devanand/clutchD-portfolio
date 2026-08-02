@@ -2,8 +2,7 @@
 
 import { motion } from "motion/react";
 import Link from "next/link";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { EASE } from "@/lib/motion";
 
 /* ── India Map Outline ── */
 
@@ -134,7 +133,7 @@ function ArrowIcon() {
 
 export function CTASection() {
   return (
-    <section className="relative overflow-hidden bg-white py-24 lg:py-32">
+    <section className="relative overflow-hidden bg-white py-20 lg:py-32">
       {/* Subtle gradient atmosphere for visual depth */}
       <div
         className="pointer-events-none absolute -left-1/2 top-0 h-full w-1/2"
@@ -150,7 +149,7 @@ export function CTASection() {
         <IndiaMapOutline className="h-4/5 w-auto max-w-[320px]" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-6">
+      <div className="relative mx-auto max-w-[1200px] px-6">
         <motion.div
           variants={contentVariants}
           initial="hidden"

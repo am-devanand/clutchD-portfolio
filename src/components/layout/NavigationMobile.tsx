@@ -49,7 +49,7 @@ export function NavigationMobile() {
           >
             <path
               d="M4 4l12 12M16 4L4 16"
-              stroke="#0f172a"
+              stroke="var(--color-slate-900)"
               strokeWidth="2"
               strokeLinecap="round"
             />
@@ -64,19 +64,19 @@ export function NavigationMobile() {
           >
             <path
               d="M3 5h14"
-              stroke="#0f172a"
+              stroke="var(--color-slate-900)"
               strokeWidth="2"
               strokeLinecap="round"
             />
             <path
               d="M3 10h14"
-              stroke="#0f172a"
+              stroke="var(--color-slate-900)"
               strokeWidth="2"
               strokeLinecap="round"
             />
             <path
               d="M3 15h14"
-              stroke="#0f172a"
+              stroke="var(--color-slate-900)"
               strokeWidth="2"
               strokeLinecap="round"
             />
@@ -129,7 +129,7 @@ export function NavigationMobile() {
               className="flex flex-col gap-3 px-6 pb-12"
             >
               <Link
-                href="/login"
+                href="/sign-in"
                 onClick={() => setOpen(false)}
                 className="flex w-full items-center justify-center rounded-full border border-slate-200 bg-white px-6 py-3 text-base font-medium text-slate-700 transition-all duration-150 hover:bg-slate-50 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 aria-label="Sign in to your account"

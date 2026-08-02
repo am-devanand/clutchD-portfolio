@@ -60,7 +60,7 @@ export default function FleetPage() {
       {/* HERO */}
       <StaggerReveal>
         <section className="bg-background px-6 py-24 lg:py-32">
-          <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-[1200px]">
             <nav className="flex items-center gap-1 text-sm text-text-muted">
               <Link href="/" className="transition-colors hover:text-primary">
                 Home
@@ -109,7 +109,7 @@ export default function FleetPage() {
                         key={i}
                         className="rounded-lg border border-border-subtle bg-surface-elevated/30 p-2"
                       >
-                        <div className="mb-1 h-3 w-3 rounded-full bg-green-500/50" />
+                        <div className="mb-1 h-3 w-3 rounded-full bg-blue-500/50" />
                         <div className="h-3 w-full rounded bg-surface-elevated" />
                       </div>
                     ))}
@@ -132,7 +132,7 @@ export default function FleetPage() {
 
       {/* CAPABILITIES */}
       <section className="bg-surface px-6 py-24">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1200px]">
           <StaggerReveal>
             <SectionHeading subtitle="Designed for fleets of any size.">
               Fleet Management Capabilities
@@ -163,7 +163,7 @@ export default function FleetPage() {
 
       {/* METRICS */}
       <section className="bg-background px-6 py-24">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1200px]">
           <StaggerReveal>
             <SectionHeading subtitle="Real impact for fleet operators.">
               Why Fleets Choose ClutchD
@@ -208,7 +208,7 @@ export default function FleetPage() {
 
       {/* TESTIMONIAL */}
       <section className="bg-surface px-6 py-24">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1200px]">
           <StaggerReveal>
             <SectionHeading subtitle="See what fleet managers say.">
               From Fleet Operators
@@ -233,8 +233,8 @@ export default function FleetPage() {
 
       {/* CTA */}
       <StaggerReveal>
-        <section id="cta" className="bg-background px-6 py-24 text-center">
-          <div className="mx-auto max-w-7xl">
+        <section id="cta" className="bg-background px-6 py-20 text-left">
+          <div className="mx-auto max-w-[1200px]">
             <h2 className="font-display text-3xl italic text-text-primary md:text-4xl">
               Ready to take control of your fleet?
             </h2>

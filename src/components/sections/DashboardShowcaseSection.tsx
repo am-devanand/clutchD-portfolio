@@ -7,8 +7,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BrowserFrame } from "@/components/ui/BrowserFrame";
 import { Dashboard, type DashboardView } from "@/components/dashboard/Dashboard";
 import { dashboards } from "@/data/dashboards";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { EASE } from "@/lib/motion";
 
 // ── Data ──
 
@@ -30,7 +29,7 @@ export function DashboardShowcaseSection() {
 
   return (
     <section className="bg-slate-50 px-6 py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-[1200px]">
         {/* ── Heading ── */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

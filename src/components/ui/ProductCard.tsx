@@ -20,7 +20,7 @@ export function ProductCard({
   inStock,
 }: ProductCardProps) {
   return (
-    <GlassCard hover className="flex w-56 shrink-0 flex-col p-4">
+    <GlassCard hover className="flex w-full sm:w-56 shrink-0 flex-col p-4">
       <div className="mb-3 flex h-32 items-center justify-center rounded-lg bg-slate-50">
         <span className="text-4xl font-semibold text-primary/30">
           {name.charAt(0)}

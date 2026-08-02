@@ -144,7 +144,7 @@ export function MarketplaceSection() {
 
   return (
     <section className="bg-slate-50 px-6 py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-[1200px]">
         <StaggerReveal>
           <StaggerItem>
             <SectionHeading subtitle="OEM and aftermarket parts from verified suppliers. Order from your phone, delivered to your door.">

@@ -2,8 +2,7 @@
 
 import { motion } from "motion/react";
 import { Dashboard } from "@/components/dashboard/Dashboard";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { EASE } from "@/lib/motion";
 
 const CAPABILITIES = [
   {
@@ -110,7 +109,7 @@ export function GarageExperienceSection() {
     <section className="relative overflow-hidden bg-white px-6 py-24 lg:py-32">
       <MapPattern />
 
-      <div className="relative z-10 mx-auto max-w-7xl">
+      <div className="relative z-10 mx-auto max-w-[1200px]">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Left: Dashboard panel */}
           <motion.div

@@ -132,7 +132,7 @@ export default function AboutPage() {
       {/* HERO */}
       <StaggerReveal>
         <section className="bg-background py-24 lg:py-32">
-          <div className="mx-auto max-w-7xl px-6 text-center">
+          <div className="mx-auto max-w-[1200px] px-6 text-center">
             <h1 className="font-display text-4xl italic text-text-primary md:text-5xl">
               About ClutchD
             </h1>
@@ -154,7 +154,7 @@ export default function AboutPage() {
 
       {/* STORY */}
       <section className="bg-surface py-24">
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-[1200px] px-6">
           <StaggerReveal>
             <SectionHeading subtitle="A broken car should not mean a broken day.">
               Our Story
@@ -189,7 +189,7 @@ export default function AboutPage() {
 
       {/* TEAM */}
       <section className="bg-background py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-[1200px] px-6">
           <StaggerReveal>
             <SectionHeading subtitle="The people building the operating system for automotive care.">
               Meet the Team
@@ -220,7 +220,7 @@ export default function AboutPage() {
 
       {/* TESTIMONIALS */}
       <section className="bg-surface py-24">
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-[1200px] px-6">
           <StaggerReveal>
             <SectionHeading subtitle="Hear from the people who use ClutchD every day.">
               Trusted by thousands
@@ -244,8 +244,8 @@ export default function AboutPage() {
 
       {/* CTA */}
       <StaggerReveal>
-      <section className="bg-background py-24 text-center">
-        <div className="mx-auto max-w-7xl px-6">
+      <section className="bg-background py-20 text-left">
+        <div className="mx-auto max-w-[1200px] px-6">
           <h2 className="font-display text-3xl italic text-text-primary md:text-4xl">
             Join the network
           </h2>

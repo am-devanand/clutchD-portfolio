@@ -36,7 +36,7 @@ function StepCard({
       className="flex min-h-[80vh] items-center justify-center lg:justify-start"
     >
       <div className="flex items-center gap-5">
-        <span className="font-mono text-6xl font-bold tracking-tight text-slate-900">
+        <span className="font-mono text-6xl font-semibold tracking-tight text-slate-900">
           {String(index + 1).padStart(2, "0")}
         </span>
         <span className="text-sm font-semibold uppercase tracking-[0.15em] text-slate-400">
@@ -52,7 +52,7 @@ export function LiveDemoSection() {
 
   return (
     <section className="bg-background px-6 py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-[1200px]">
         <div className="grid gap-12 lg:grid-cols-2">
           {/* LEFT — Sticky dashboard */}
           <div className="lg:sticky lg:top-24 lg:self-start">

@@ -81,7 +81,7 @@ export default function CareersPage() {
       {/* HERO */}
       <StaggerReveal>
         <section className="bg-background px-6 py-24 lg:py-32">
-          <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-[1200px]">
             <nav className="flex items-center gap-1 text-sm text-text-muted">
               <Link href="/" className="transition-colors hover:text-primary">
                 Home
@@ -103,7 +103,7 @@ export default function CareersPage() {
 
       {/* VALUES */}
       <section className="bg-surface px-6 py-24">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1200px]">
           <StaggerReveal>
             <SectionHeading subtitle="How we work and what we believe.">
               Our Culture
@@ -168,20 +168,22 @@ export default function CareersPage() {
 
       {/* CTA */}
       <StaggerReveal>
-        <section className="bg-surface px-6 py-24 text-center">
-          <div className="mx-auto max-w-7xl">
+        <section className="bg-surface px-6 py-20 text-left">
+          <div className="mx-auto max-w-[1200px]">
             <h2 className="font-display text-3xl italic text-text-primary md:text-4xl">
               Don&apos;t see the right role?
             </h2>
             <p className="mt-3 text-text-secondary">
               We&apos;re always looking for great people. Send us your resume.
             </p>
-            <a
-              href="mailto:careers@clutchd.com"
-              className="mt-8 inline-flex items-center justify-center gap-2 rounded-button border border-border-default px-8 py-3.5 text-base font-medium text-text-primary transition-all duration-150 hover:border-primary hover:text-primary active:scale-[0.98]"
-            >
-              careers@clutchd.com
-            </a>
+            <div className="mt-8 flex justify-center">
+              <a
+                href="mailto:careers@clutchd.com"
+                className="inline-flex items-center justify-center gap-2 rounded-button border border-border-default px-8 py-3.5 text-base font-medium text-text-primary transition-all duration-150 hover:border-primary hover:text-primary active:scale-[0.98]"
+              >
+                careers@clutchd.com
+              </a>
+            </div>
           </div>
         </section>
       </StaggerReveal>

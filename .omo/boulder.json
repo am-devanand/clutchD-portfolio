@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "active_work_id": "clutchd-visual-polish",
+  "works": {
+    "clutchd-issue-fixes": {
+      "work_id": "clutchd-issue-fixes",
+      "active_plan": ".omo/plans/clutchd-issue-fixes.md",
+      "plan_name": "clutchd-issue-fixes",
+      "session_ids": [
+        "opencode:ses_0429d473dffeNunaqrq8g4tkd7"
+      ],
+      "status": "completed",
+      "worktree_path": null,
+      "completed_at": "2026-08-01T20:37:00Z"
+    },
+    "clutchd-visual-polish": {
+      "work_id": "clutchd-visual-polish",
+      "active_plan": ".omo/plans/clutchd-visual-polish.md",
+      "plan_name": "clutchd-visual-polish",
+      "session_ids": [
+        "opencode:ses_0429d473dffeNunaqrq8g4tkd7"
+      ],
+      "status": "completed",
+      "worktree_path": null,
+      "completed_at": "2026-08-02T06:12:00Z"
+    }
+  }
+}

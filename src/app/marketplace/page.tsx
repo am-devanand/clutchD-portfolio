@@ -140,7 +140,7 @@ export default function MarketplacePage() {
       {/* A — HERO */}
       <StaggerReveal>
         <section className="py-24 lg:py-32 bg-background">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-6">
             <nav className="mb-8 flex items-center gap-1 text-sm">
               <Link
                 href="/"
@@ -162,7 +162,7 @@ export default function MarketplacePage() {
 
       {/* B — ALL PRODUCTS GALLERY */}
       <section className="py-24 bg-surface">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-6">
           <StaggerReveal>
             <SectionHeading
               subtitle="Everything you need to keep your vehicle on the road."
@@ -202,8 +202,8 @@ export default function MarketplacePage() {
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs ${
                       product.inStock
-                        ? "bg-green-500/10 text-green-500"
-                        : "bg-red-500/10 text-red-500"
+                        ? "bg-blue-500/10 text-blue-500"
+                        : "bg-slate-500/10 text-slate-500"
                     }`}
                   >
                     {product.inStock ? "In Stock" : "Out of Stock"}
@@ -223,7 +223,7 @@ export default function MarketplacePage() {
 
       {/* C — B2B WHOLESALE */}
       <section className="py-24 lg:py-32 bg-background">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-6">
           <StaggerReveal>
             <SectionHeading subtitle="Stock your shop with genuine parts at wholesale prices.">
               B2B Wholesale
@@ -257,7 +257,7 @@ export default function MarketplacePage() {
           {/* Comparison table */}
           <StaggerReveal delay={0.2}>
           <div className="mt-16">
-            <h3 className="text-center font-display text-2xl italic text-text-primary">
+            <h3 className="text-left font-display text-2xl italic text-text-primary">
               Sample Wholesale Pricing
             </h3>
 
@@ -285,7 +285,7 @@ export default function MarketplacePage() {
                   <span className="font-medium text-primary">
                     ₹{cat.wholesalePrice.toLocaleString()}
                   </span>
-                  <span className="text-green-500">
+                  <span className="text-blue-500">
                     ₹
                     {(cat.retailPrice - cat.wholesalePrice).toLocaleString()}
                   </span>
@@ -299,17 +299,19 @@ export default function MarketplacePage() {
 
       {/* D — CTA */}
       <StaggerReveal>
-      <section className="bg-surface py-24 text-center">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-surface py-20 text-left">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-6">
           <h2 className="font-display text-3xl italic text-text-primary">
             Ready to order?
           </h2>
-          <a
-            href="/solutions/garages"
-            className="mt-8 inline-block rounded-button bg-primary px-8 py-3.5 text-base font-medium text-white transition-all hover:bg-primary-dark"
-          >
-            Start Wholesale Ordering
-          </a>
+          <div className="mt-8 flex justify-center">
+            <a
+              href="/solutions/garages"
+              className="inline-block rounded-button bg-primary px-8 py-3.5 text-base font-medium text-white transition-all hover:bg-primary-dark"
+            >
+              Start Wholesale Ordering
+            </a>
+          </div>
         </div>
       </section>
       </StaggerReveal>

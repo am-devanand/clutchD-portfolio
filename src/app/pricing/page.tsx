@@ -78,7 +78,7 @@ export default function PricingPage() {
       {/* HERO */}
       <StaggerReveal>
         <section className="bg-background px-6 py-24 lg:py-32">
-          <div className="mx-auto max-w-7xl text-center">
+          <div className="mx-auto max-w-[1200px] text-center">
             <nav className="mb-8 flex items-center justify-center gap-1 text-sm text-text-muted">
               <Link href="/" className="transition-colors hover:text-primary">
                 Home
@@ -100,7 +100,7 @@ export default function PricingPage() {
 
       {/* PLAN CARDS */}
       <section className="bg-surface px-6 py-24">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1200px]">
           <div className="grid gap-8 md:grid-cols-3">
             {pricing.map((plan, i) => (
               <StaggerReveal key={plan.id} delay={i * 0.1}>
@@ -176,7 +176,7 @@ export default function PricingPage() {
 
       {/* REVENUE MODEL */}
       <section className="bg-background px-6 py-24">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1200px]">
           <StaggerReveal>
             <SectionHeading subtitle="Simple, transparent pricing for every role.">
               How Pricing Works
@@ -222,8 +222,8 @@ export default function PricingPage() {
 
       {/* CTA */}
       <StaggerReveal>
-        <section className="bg-surface px-6 py-24 text-center">
-          <div className="mx-auto max-w-7xl">
+        <section className="bg-surface px-6 py-20 text-left">
+          <div className="mx-auto max-w-[1200px]">
             <h2 className="font-display text-3xl italic text-text-primary md:text-4xl">
               Ready to get started?
             </h2>

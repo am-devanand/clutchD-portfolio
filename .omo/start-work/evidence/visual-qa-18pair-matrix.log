@@ -1,0 +1,20 @@
+home                 375    dims:true diff:0.0162 sim:98
+home                 768    dims:true diff:0.0465 sim:95
+home                 1280   dims:true diff:0.0766 sim:92
+_platform            375    dims:true diff:0.0000 sim:100
+_platform            768    dims:true diff:0.0870 sim:91
+_platform            1280   dims:true diff:0.0211 sim:98
+_pricing             375    dims:true diff:0.0000 sim:100
+_pricing             768    dims:true diff:0.0126 sim:99
+_pricing             1280   dims:true diff:0.0434 sim:96
+_roadmap             375    dims:true diff:0.0042 sim:100
+_roadmap             768    dims:true diff:0.0188 sim:98
+_roadmap             1280   dims:true diff:0.0348 sim:97
+_solutions_fleet     375    dims:true diff:0.0017 sim:100
+_solutions_fleet     768    dims:true diff:0.0134 sim:99
+_solutions_fleet     1280   dims:true diff:0.0447 sim:96
+_company_about       375    dims:true diff:0.0000 sim:100
+_company_about       768    dims:true diff:0.0126 sim:99
+_company_about       1280   dims:true diff:0.0224 sim:98
+
+18-PAIR MATRIX COMPLETE

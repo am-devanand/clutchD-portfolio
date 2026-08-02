@@ -156,6 +156,12 @@ All spacing derives from a base of **4px**.
 - **Body:** text-slate-500 max-w-2xl
 - **Variants:** Left-aligned (default), Editorial (large title with no eyebrow)
 
+> **Recorded deviation (A7, compliance pass 2026-08-01):** the blue-600 eyebrow color is
+> prescribed by this very spec, so the widespread `text-blue-600` eyebrows across marketing
+> sections (HeroSection, SecurityTrustSection, AIFeaturesSection, FleetExperienceSection,
+> DriverExperienceSection, GarageExperienceSection, CompanySection) are spec-compliant by
+> construction. This is a spec-internal tension, not a violation — deliberately NOT changed.
+
 ### Stat Counter
 - **Number:** clamp(2.5rem, 4vw, 4.5rem), font-medium, text-slate-900
 - **Label:** text-sm, text-slate-500

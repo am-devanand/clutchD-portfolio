@@ -2,8 +2,7 @@
 
 import { motion, useMotionValue, useTransform, useInView, animate } from "motion/react";
 import { useRef, useEffect } from "react";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { EASE } from "@/lib/motion";
 
 /* ── Animated stat counter ── */
 
@@ -140,7 +139,7 @@ const statHighlights = [
 export function CompanySection() {
   return (
     <section className="relative overflow-hidden bg-slate-50 py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-[1200px] px-6">
         {/* ── Heading & Dateline ── */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
@@ -247,7 +246,7 @@ export function CompanySection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6, ease: EASE, delay: 0.5 }}
-          className="mx-auto mt-16 max-w-2xl text-center lg:mt-20"
+          className="mx-auto mt-16 max-w-2xl text-left lg:mt-20"
         >
           <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.15em] text-blue-600">
             Our Mission

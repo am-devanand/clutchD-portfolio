@@ -1,0 +1,14 @@
+[desktop /] scrollH=17230 overflow:none
+[desktop /platform] scrollH=4943 overflow:none
+[desktop /pricing] scrollH=3062 overflow:none
+[desktop /roadmap] scrollH=3351 overflow:none
+[desktop /solutions/fleet] scrollH=3294 overflow:none
+[desktop /company/about] scrollH=3672 overflow:none
+[nav] platform link visible=true, after click URL=http://localhost:3000/platform
+[testimonials] section visible=false
+[cta] contact link visible=true
+[desktop errors] NONE
+[mobile home] overflow:none
+[mobile menu] burger visible=true, after click menuOpen=false
+[mobile errors] NONE
+WALK COMPLETE

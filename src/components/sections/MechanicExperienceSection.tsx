@@ -2,8 +2,7 @@
 
 import { motion } from "motion/react";
 import { Dashboard } from "@/components/dashboard/Dashboard";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { EASE } from "@/lib/motion";
 
 function MapPattern() {
   return (
@@ -19,37 +18,37 @@ function MapPattern() {
         d="M150 120 Q180 80 230 90 Q280 100 290 150 Q300 200 260 230 Q220 260 190 240 Q160 220 150 180 Z"
         stroke="currentColor"
         strokeWidth="1.5"
-        className="text-emerald-600"
+        className="text-blue-600"
       />
       <path
         d="M350 180 Q400 130 470 140 Q540 150 560 200 Q580 250 540 290 Q500 330 440 320 Q380 310 360 270 Q340 230 350 180 Z"
         stroke="currentColor"
         strokeWidth="1.5"
-        className="text-emerald-600"
+        className="text-blue-600"
       />
       <path
         d="M750 250 Q800 200 870 210 Q940 220 960 270 Q980 320 940 360 Q900 400 840 390 Q780 380 760 340 Q740 300 750 250 Z"
         stroke="currentColor"
         strokeWidth="1.5"
-        className="text-emerald-600"
+        className="text-blue-600"
       />
       <path
         d="M920 100 Q970 60 1040 70 Q1110 80 1130 130 Q1150 180 1110 210 Q1070 240 1010 230 Q950 220 930 180 Q910 140 920 100 Z"
         stroke="currentColor"
         strokeWidth="1.5"
-        className="text-emerald-600"
+        className="text-blue-600"
       />
       <path
         d="M100 400 Q140 360 200 370 Q260 380 270 420 Q280 460 250 490 Q220 520 170 510 Q120 500 100 460 Z"
         stroke="currentColor"
         strokeWidth="1.5"
-        className="text-emerald-600"
+        className="text-blue-600"
       />
       <path
         d="M80 550 Q120 510 180 520 Q240 530 250 570 Q260 610 230 640 Q200 670 150 660 Q100 650 80 610 Z"
         stroke="currentColor"
         strokeWidth="1.5"
-        className="text-emerald-600"
+        className="text-blue-600"
       />
 
       {/* Route lines connecting regions */}
@@ -58,44 +57,44 @@ function MapPattern() {
         stroke="currentColor"
         strokeWidth="0.8"
         strokeDasharray="4 4"
-        className="text-emerald-400"
+        className="text-blue-400"
       />
       <path
         d="M560 290 Q650 310 750 340"
         stroke="currentColor"
         strokeWidth="0.8"
         strokeDasharray="4 4"
-        className="text-emerald-400"
+        className="text-blue-400"
       />
       <path
         d="M270 490 Q350 420 440 410"
         stroke="currentColor"
         strokeWidth="0.8"
         strokeDasharray="4 4"
-        className="text-emerald-400"
+        className="text-blue-400"
       />
       <path
         d="M940 360 Q1020 380 1080 300"
         stroke="currentColor"
         strokeWidth="0.8"
         strokeDasharray="4 4"
-        className="text-emerald-400"
+        className="text-blue-400"
       />
       <path
         d="M170 510 Q200 560 180 610"
         stroke="currentColor"
         strokeWidth="0.8"
         strokeDasharray="4 4"
-        className="text-emerald-400"
+        className="text-blue-400"
       />
 
       {/* Waypoint dots */}
-      <circle cx="230" cy="90" r="3" fill="currentColor" className="text-emerald-500" />
-      <circle cx="470" cy="140" r="3" fill="currentColor" className="text-emerald-500" />
-      <circle cx="870" cy="210" r="3" fill="currentColor" className="text-emerald-500" />
-      <circle cx="1040" cy="70" r="3" fill="currentColor" className="text-emerald-500" />
-      <circle cx="200" cy="370" r="3" fill="currentColor" className="text-emerald-500" />
-      <circle cx="180" cy="520" r="3" fill="currentColor" className="text-emerald-500" />
+      <circle cx="230" cy="90" r="3" fill="currentColor" className="text-blue-500" />
+      <circle cx="470" cy="140" r="3" fill="currentColor" className="text-blue-500" />
+      <circle cx="870" cy="210" r="3" fill="currentColor" className="text-blue-500" />
+      <circle cx="1040" cy="70" r="3" fill="currentColor" className="text-blue-500" />
+      <circle cx="200" cy="370" r="3" fill="currentColor" className="text-blue-500" />
+      <circle cx="180" cy="520" r="3" fill="currentColor" className="text-blue-500" />
     </svg>
   );
 }
@@ -105,7 +104,7 @@ export function MechanicExperienceSection() {
     <section className="relative overflow-hidden bg-slate-50 px-6 py-24 lg:py-32">
       <MapPattern />
 
-      <div className="relative z-10 mx-auto max-w-7xl">
+      <div className="relative z-10 mx-auto max-w-[1200px]">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Left: Dashboard panel (inverted — dashboard left, text right) */}
           <motion.div
@@ -124,7 +123,7 @@ export function MechanicExperienceSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, ease: EASE }}
-              className="text-[0.6875rem] font-medium uppercase tracking-[0.15em] text-emerald-600"
+              className="text-[0.6875rem] font-medium uppercase tracking-[0.15em] text-blue-600"
             >
               For Mechanics
             </motion.p>
@@ -157,15 +156,15 @@ export function MechanicExperienceSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.35, ease: EASE }}
-              className="mt-8 rounded-2xl border border-emerald-100 bg-emerald-50/60 p-6"
+              className="mt-8 rounded-2xl border border-blue-100 bg-blue-50/60 p-6"
             >
-              <p className="text-xs font-medium uppercase tracking-[0.12em] text-emerald-700">
+              <p className="text-xs font-medium uppercase tracking-[0.12em] text-blue-700">
                 Average Mechanic Earnings
               </p>
-              <p className="mt-1 text-4xl font-semibold tracking-tight text-emerald-900 md:text-5xl">
+              <p className="mt-1 text-4xl font-semibold tracking-tight text-blue-900 md:text-5xl">
                 ₹45k/mo
               </p>
-              <p className="mt-1 text-sm text-emerald-600">
+              <p className="mt-1 text-sm text-blue-600">
                 Top mechanics earn ₹80k+ per month
               </p>
             </motion.div>
@@ -201,7 +200,7 @@ export function MechanicExperienceSection() {
                   }}
                   className="group flex items-start gap-4 border-b border-slate-100 py-4 last:border-b-0"
                 >
-                  <span className="mt-1.5 flex h-2 w-2 shrink-0 rounded-full bg-emerald-600 transition-transform duration-300 group-hover:scale-125" />
+                  <span className="mt-1.5 flex h-2 w-2 shrink-0 rounded-full bg-blue-600 transition-transform duration-300 group-hover:scale-125" />
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-slate-900">
                       {cap.label}

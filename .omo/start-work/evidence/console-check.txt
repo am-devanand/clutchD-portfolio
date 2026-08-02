@@ -1,0 +1,47 @@
+=== CONSOLE CHECK RESULTS ===
+Date: 2026-08-01
+Target: http://localhost:3055
+Method: playwright (chromium via system browser at /usr/bin/chromium)
+
+--- / (Homepage) ---
+Title: ClutchD — The Operating System for Automotive Care
+Hydration errors: 0
+Page errors: 0
+Console warnings/errors:
+  [error] Failed to load resource: the server responded with a status of 404 (Not Found)
+  -> 404 for /login?_rsc=5CB68i4pnAekjehf (RSC prefetch for non-existent /login route; /sign-in is the actual route)
+
+--- /sign-in ---
+Title: Sign In — ClutchD
+Hydration errors: 0
+Page errors: 0
+
+--- /solutions/ev-ecosystems ---
+Title: EV Ecosystems — ClutchD
+Hydration errors: 0
+Page errors: 0
+
+--- /solutions/insurance ---
+Title: Insurance Telematics — ClutchD
+Hydration errors: 0
+Page errors: 0
+
+--- /solutions/towing ---
+Title: Roadside Assistance — ClutchD
+Hydration errors: 0
+Page errors: 0
+
+--- /company/contact ---
+Title: Contact — ClutchD
+Hydration errors: 0
+Page errors: 0
+
+--- /company/partners ---
+Title: Partners — ClutchD
+Hydration errors: 0
+Page errors: 0
+
+=== SUMMARY ===
+Hydration errors on /: 0 (must be 0) -> PASS
+Page errors on 6 new pages: 0 (must be 0) -> PASS
+Method used: playwright

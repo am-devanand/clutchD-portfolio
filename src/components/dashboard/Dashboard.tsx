@@ -24,7 +24,7 @@ const viewLabels: Record<DashboardView, string> = {
 export function Dashboard({ view, className = "" }: DashboardProps) {
   return (
     <div
-      className={`overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-elevated ${className}`}
+      className={`overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card ${className}`}
       style={{ height: "min(75vh, 680px)", maxHeight: "680px" }}
     >
       {/* Dashboard chrome indicator */}
@@ -41,7 +41,7 @@ export function Dashboard({ view, className = "" }: DashboardProps) {
       </div>
 
       {/* View content */}
-      <div className="h-[calc(100%-36px)]">
+      <div className="h-[calc(100%-36px)] min-h-[200px]">
         {view === "driver" && <DriverView />}
         {view === "mechanic" && <MechanicView />}
         {view === "garage" && <GarageView />}

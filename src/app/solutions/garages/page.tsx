@@ -75,7 +75,7 @@ export default function GaragesPage() {
       {/* HERO */}
       <StaggerReveal>
         <section className="bg-background px-6 py-24 lg:py-32">
-          <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-[1200px]">
             <nav className="flex items-center gap-1 text-sm text-text-muted">
               <Link href="/" className="transition-colors hover:text-primary">
                 Home
@@ -134,7 +134,7 @@ export default function GaragesPage() {
 
       {/* FEATURES */}
       <section className="bg-surface px-6 py-24">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1200px]">
           <StaggerReveal>
             <SectionHeading subtitle="Everything you need to run a modern garage.">
               Enterprise Tools for Your Shop
@@ -161,7 +161,7 @@ export default function GaragesPage() {
 
       {/* WHOLESALE */}
       <section className="bg-background px-6 py-24">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1200px]">
           <StaggerReveal>
             <SectionHeading subtitle="Save 15–40% on parts with wholesale pricing.">
               Wholesale Parts Marketplace
@@ -208,7 +208,7 @@ export default function GaragesPage() {
 
       {/* TESTIMONIAL */}
       <section className="bg-surface px-6 py-24">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1200px]">
           <StaggerReveal>
             <SectionHeading subtitle="See what other garage owners say.">
               Trusted by Shop Owners
@@ -233,8 +233,8 @@ export default function GaragesPage() {
 
       {/* CTA */}
       <StaggerReveal>
-        <section id="cta" className="bg-background px-6 py-24 text-center">
-          <div className="mx-auto max-w-7xl">
+        <section id="cta" className="bg-background px-6 py-20 text-left">
+          <div className="mx-auto max-w-[1200px]">
             <h2 className="font-display text-3xl italic text-text-primary md:text-4xl">
               Ready to transform your garage?
             </h2>

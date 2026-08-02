@@ -2,10 +2,7 @@
 
 import { useRef, useState, useCallback } from "react";
 import { motion } from "motion/react";
-
-// ── Easing ──
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { EASE } from "@/lib/motion";
 
 // ── Data ──
 
@@ -104,7 +101,7 @@ function TestimonialSlide({
       className="w-[82vw] flex-shrink-0 snap-start md:w-[520px] lg:w-[620px]"
     >
       <div
-          className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)] hover:border-blue-200 md:p-10"
+          className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)] hover:border-blue-200 md:p-10"
           style={{ transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)" }}
         >
         {/* Decorative quote */}
@@ -166,7 +163,7 @@ export function TestimonialsSection() {
         }}
         aria-hidden="true"
       />
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-[1200px] px-6">
         {/* ── Header ── */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}

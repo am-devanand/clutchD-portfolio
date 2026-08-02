@@ -2,8 +2,7 @@
 
 import { motion } from "motion/react";
 import Link from "next/link";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { EASE } from "@/lib/motion";
 
 /* ── Subtle animated network background ── */
 
@@ -39,8 +38,8 @@ function NetworkGraphic() {
     >
       <defs>
         <radialGradient id="node-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#2563EB" stopOpacity={0.15} />
-          <stop offset="100%" stopColor="#2563EB" stopOpacity={0} />
+          <stop offset="0%" stopColor="var(--color-blue-600)" stopOpacity={0.15} />
+          <stop offset="100%" stopColor="var(--color-blue-600)" stopOpacity={0} />
         </radialGradient>
         <filter id="dot-glow" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="2" result="blur" />
@@ -62,7 +61,7 @@ function NetworkGraphic() {
             y1={f.cy}
             x2={t.cx}
             y2={t.cy}
-            stroke="#2563EB"
+            stroke="var(--color-blue-600)"
             strokeOpacity={0.07}
             strokeWidth={1}
             initial={{ pathLength: 0, opacity: 0 }}
@@ -87,6 +86,7 @@ function NetworkGraphic() {
             cy={node.cy}
             r={32}
             fill="url(#node-glow)"
+            style={{ willChange: "transform" }}
             animate={{
               scale: [1, 1.08, 1],
               opacity: [0.2, 0.35, 0.2],
@@ -103,7 +103,7 @@ function NetworkGraphic() {
           cx={node.cx}
           cy={node.cy}
           r={10}
-          stroke="#2563EB"
+          stroke="var(--color-blue-600)"
           strokeWidth={1}
           strokeOpacity={0.2}
           fill="none"
@@ -121,7 +121,7 @@ function NetworkGraphic() {
           cx={node.cx}
           cy={node.cy}
           r={3}
-          fill="#2563EB"
+          fill="var(--color-blue-600)"
           fillOpacity={0.4}
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -133,21 +133,23 @@ function NetworkGraphic() {
       {/* Traveling data dot */}
       <motion.circle
         r={2.5}
-        fill="#2563EB"
+        fill="var(--color-blue-600)"
         fillOpacity={0.7}
         filter="url(#dot-glow)"
+        style={{ willChange: "transform" }}
         animate={{
           cx: [420, 660, 720, 500, 300, 420],
           cy: [120, 180, 380, 480, 340, 120],
         }}
-        transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: 14, repeat: Infinity, ease: EASE }}
       />
       {/* Trailing ghost dot */}
       <motion.circle
         r={3}
-        fill="#2563EB"
+        fill="var(--color-blue-600)"
         fillOpacity={0.15}
         filter="url(#dot-glow)"
+        style={{ willChange: "transform" }}
         animate={{
           cx: [420, 660, 720, 500, 300, 420],
           cy: [120, 180, 380, 480, 340, 120],
@@ -155,7 +157,7 @@ function NetworkGraphic() {
         transition={{
           duration: 14,
           repeat: Infinity,
-          ease: "linear",
+          ease: EASE,
           delay: -1.2,
         }}
       />
@@ -168,13 +170,14 @@ function NetworkGraphic() {
 function ScrollIndicator() {
   return (
     <div className="flex flex-col items-center gap-2.5">
-      <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-400">
+      <span className="text-[0.6875rem] font-medium uppercase tracking-[0.2em] text-slate-400">
         Scroll
       </span>
       <div className="relative h-10 w-px bg-gradient-to-b from-slate-200 to-transparent">
         <div className="absolute left-1/2 top-0 -translate-x-1/2">
           <motion.div
             className="h-1.5 w-1.5 rounded-full bg-blue-600/50"
+            style={{ willChange: "transform" }}
             animate={{
               y: [0, 32, 0],
               scaleY: [1, 0.85, 1],
@@ -210,7 +213,7 @@ export function HeroSection() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[90dvh] max-w-7xl flex-col justify-center px-6">
+      <div className="relative z-10 mx-auto flex min-h-[90dvh] max-w-[1200px] flex-col justify-center px-6">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -258,7 +261,7 @@ export function HeroSection() {
         >
           <Link
             href="/platform"
-            className="group inline-flex items-center gap-2 rounded-xl bg-blue-600 px-8 py-3.5 text-sm font-medium text-white shadow-sm transition-all duration-300 hover:scale-[1.02] hover:bg-blue-700 hover:shadow-md active:scale-[0.97]"
+            className="group inline-flex items-center gap-2 rounded-xl bg-blue-600 px-8 py-3.5 text-sm font-medium text-white shadow-sm transition-all duration-300 hover:scale-[1.02] hover:bg-blue-700 hover:shadow-md active:scale-[0.98]"
           >
             Explore the platform
             <svg

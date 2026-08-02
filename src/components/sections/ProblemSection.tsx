@@ -79,16 +79,16 @@ function ConnectiveArc() {
       {/* Flowing dashed arc – each S-curve segment passes through a card center */}
       <path
         d="M 0 200 C 133 40, 267 360, 400 200 C 533 40, 667 360, 800 200 C 933 40, 1067 360, 1200 200"
-        stroke="#2563EB"
+        stroke="var(--color-blue-600)"
         strokeWidth="1.5"
         strokeDasharray="6 8"
         strokeOpacity={0.08}
         fill="none"
       />
       {/* Node dots at each intersection point */}
-      <circle cx="200" cy="200" r="2.5" fill="#2563EB" fillOpacity={0.15} />
-      <circle cx="600" cy="200" r="2.5" fill="#2563EB" fillOpacity={0.15} />
-      <circle cx="1000" cy="200" r="2.5" fill="#2563EB" fillOpacity={0.15} />
+      <circle cx="200" cy="200" r="2.5" fill="var(--color-blue-600)" fillOpacity={0.15} />
+      <circle cx="600" cy="200" r="2.5" fill="var(--color-blue-600)" fillOpacity={0.15} />
+      <circle cx="1000" cy="200" r="2.5" fill="var(--color-blue-600)" fillOpacity={0.15} />
     </svg>
   );
 }
@@ -120,10 +120,6 @@ const painPoints = [
 
 const personaIcons = [SteeringWheelIcon, WrenchIcon, TruckIcon] as const;
 
-/* ── Hover transition constants ── */
-
-const HOVER_EASE = "cubic-bezier(0.16,1,0.3,1)";
-
 /* ── Section ── */
 
 export function ProblemSection() {
@@ -142,7 +138,7 @@ export function ProblemSection() {
       {/* Background connective arc */}
       <ConnectiveArc />
 
-      <div className="relative z-10 mx-auto max-w-7xl">
+      <div className="relative z-10 mx-auto max-w-[1200px]">
         <SectionHeading subtitle="Car trouble shouldn\u2019t mean downtime. The automotive service industry is fragmented, opaque, and stressful for everyone involved.">
           The Problem
         </SectionHeading>

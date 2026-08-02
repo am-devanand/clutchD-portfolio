@@ -87,7 +87,7 @@ export default function InvestorsPage() {
       {/* A. HERO */}
       <StaggerReveal>
         <section className="bg-background px-6 py-24 lg:py-32">
-          <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-[1200px]">
             <div className="flex items-center gap-1 text-sm text-text-muted">
               <Link href="/" className="hover:text-primary transition-colors">
                 Home
@@ -108,7 +108,7 @@ export default function InvestorsPage() {
 
       {/* B. MARKET STATS */}
       <section className="bg-surface px-6 py-16">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 md:grid-cols-3">
           {marketStats.map((stat, i) => (
             <StaggerReveal key={stat.label} delay={i * 0.1}>
               <GlassCard className="p-8 text-center">
@@ -124,7 +124,7 @@ export default function InvestorsPage() {
 
       {/* C. TRACTION */}
       <section className="bg-background px-6 py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1200px]">
           <StaggerReveal>
             <SectionHeading subtitle="Real metrics from a real business.">
               Traction
@@ -178,7 +178,7 @@ export default function InvestorsPage() {
 
       {/* D. COMPETITIVE POSITIONING */}
       <section className="bg-surface px-6 py-24">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1200px]">
           <StaggerReveal>
             <SectionHeading subtitle="We're not a generalist platform pretending to understand automotive.">
               Why ClutchD Wins
@@ -206,7 +206,7 @@ export default function InvestorsPage() {
 
       {/* E. TEAM */}
       <section className="bg-background px-6 py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1200px]">
           <StaggerReveal>
             <SectionHeading subtitle="Domain experts who understand automotive, technology, and India.">
               The Team
@@ -238,20 +238,22 @@ export default function InvestorsPage() {
 
       {/* F. CTA */}
       <StaggerReveal>
-      <section className="bg-surface px-6 py-24 text-center">
-        <div className="mx-auto max-w-7xl">
+      <section className="bg-surface px-6 py-20 text-left">
+        <div className="mx-auto max-w-[1200px]">
           <h2 className="font-display text-3xl italic text-text-primary md:text-4xl">
             Interested in investing?
           </h2>
           <p className="mt-3 text-text-secondary">
-            Let's talk about the future of automotive care.
+            Let&apos;s talk about the future of automotive care.
           </p>
-          <a
-            href="mailto:investors@clutchd.com"
-            className="mt-8 inline-flex items-center justify-center gap-2 rounded-button bg-primary px-8 py-3.5 text-base font-medium text-white transition-all duration-150 hover:bg-primary-dark active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-primary/50"
-          >
-            Get in Touch
-          </a>
+          <div className="mt-8 flex justify-center">
+            <a
+              href="mailto:investors@clutchd.com"
+              className="inline-flex items-center justify-center gap-2 rounded-button bg-primary px-8 py-3.5 text-base font-medium text-white transition-all duration-150 hover:bg-primary-dark active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-primary/50"
+            >
+              Get in Touch
+            </a>
+          </div>
         </div>
       </section>
       </StaggerReveal>

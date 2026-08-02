@@ -1,0 +1,4 @@
+[testimonials] section visible=true, slides=4, dots=4, carousel scrollable=OK
+[mobile menu] burger visible=true, aria-label flipped to Close=true, overlay divs=1
+[mobile menu] platform link visible=true, URL after click=http://localhost:3000/platform
+WALK2 COMPLETE

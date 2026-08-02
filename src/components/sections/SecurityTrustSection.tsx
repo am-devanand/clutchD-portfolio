@@ -1,8 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { EASE } from "@/lib/motion";
 
 /* ── Trust Pillars ── */
 
@@ -118,7 +117,7 @@ function SecurityGraphic() {
     <svg viewBox="0 0 500 500" className="h-full w-full" aria-hidden="true">
       <defs>
         <pattern id="dotGrid" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-          <circle cx="10" cy="10" r="0.8" fill="#E2E8F0" opacity="0.5" />
+          <circle cx="10" cy="10" r="0.8" fill="var(--color-slate-200)" opacity="0.5" />
         </pattern>
       </defs>
 
@@ -128,25 +127,25 @@ function SecurityGraphic() {
       {/* Corner brackets */}
       <path
         d="M60 60 L60 40 Q60 35 65 35 L85 35"
-        stroke="#CBD5E1"
+        stroke="var(--color-slate-300)"
         strokeWidth="0.5"
         fill="none"
       />
       <path
         d="M440 60 L440 40 Q440 35 435 35 L415 35"
-        stroke="#CBD5E1"
+        stroke="var(--color-slate-300)"
         strokeWidth="0.5"
         fill="none"
       />
       <path
         d="M60 440 L60 460 Q60 465 65 465 L85 465"
-        stroke="#CBD5E1"
+        stroke="var(--color-slate-300)"
         strokeWidth="0.5"
         fill="none"
       />
       <path
         d="M440 440 L440 460 Q440 465 435 465 L415 465"
-        stroke="#CBD5E1"
+        stroke="var(--color-slate-300)"
         strokeWidth="0.5"
         fill="none"
       />
@@ -156,7 +155,7 @@ function SecurityGraphic() {
         cx="250"
         cy="250"
         r="215"
-        stroke="#E2E8F0"
+        stroke="var(--color-slate-200)"
         strokeWidth="0.5"
         fill="none"
       />
@@ -164,7 +163,7 @@ function SecurityGraphic() {
         cx="250"
         cy="250"
         r="175"
-        stroke="#E2E8F0"
+        stroke="var(--color-slate-200)"
         strokeWidth="0.5"
         strokeDasharray="6 4"
         fill="none"
@@ -173,7 +172,7 @@ function SecurityGraphic() {
         cx="250"
         cy="250"
         r="145"
-        stroke="#F1F5F9"
+        stroke="var(--color-slate-100)"
         strokeWidth="1"
         fill="none"
       />
@@ -181,8 +180,8 @@ function SecurityGraphic() {
       {/* Radial lines from center */}
       {RADIAL_ANGLES.map((angle) => {
         const rad = (angle * Math.PI) / 180;
-        const x = 250 + Math.cos(rad) * 175;
-        const y = 250 + Math.sin(rad) * 175;
+        const x = Math.round((250 + Math.cos(rad) * 175) * 100) / 100;
+        const y = Math.round((250 + Math.sin(rad) * 175) * 100) / 100;
         return (
           <line
             key={`radial-${angle}`}
@@ -190,7 +189,7 @@ function SecurityGraphic() {
             y1="250"
             x2={x}
             y2={y}
-            stroke="#F1F5F9"
+            stroke="var(--color-slate-100)"
             strokeWidth="0.3"
           />
         );
@@ -199,10 +198,10 @@ function SecurityGraphic() {
       {/* Dot ring at 30° intervals */}
       {RING_ANGLES.map((angle) => {
         const rad = (angle * Math.PI) / 180;
-        const x = 250 + Math.cos(rad) * 145;
-        const y = 250 + Math.sin(rad) * 145;
+        const x = Math.round((250 + Math.cos(rad) * 145) * 100) / 100;
+        const y = Math.round((250 + Math.sin(rad) * 145) * 100) / 100;
         return (
-          <circle key={`ring-dot-${angle}`} cx={x} cy={y} r="2" fill="#93C5FD" />
+          <circle key={`ring-dot-${angle}`} cx={x} cy={y} r="2" fill="var(--color-blue-300)" />
         );
       })}
 
@@ -212,7 +211,7 @@ function SecurityGraphic() {
         y1="180"
         x2="365"
         y2="180"
-        stroke="#DBEAFE"
+        stroke="var(--color-blue-100)"
         strokeWidth="0.5"
       />
       <line
@@ -220,14 +219,14 @@ function SecurityGraphic() {
         y1="320"
         x2="365"
         y2="320"
-        stroke="#DBEAFE"
+        stroke="var(--color-blue-100)"
         strokeWidth="0.5"
       />
 
       {/* Shield shape */}
       <path
         d="M250 100 L355 160 V270 Q355 345 250 405 Q145 345 145 270 V160 L250 100Z"
-        stroke="#2563EB"
+        stroke="var(--color-blue-600)"
         strokeWidth="1"
         fill="rgba(37,99,235,0.015)"
       />
@@ -235,7 +234,7 @@ function SecurityGraphic() {
       {/* Inner shield outline */}
       <path
         d="M250 125 L330 172 V260 Q330 322 250 370 Q170 322 170 260 V172 L250 125Z"
-        stroke="#BFDBFE"
+        stroke="var(--color-blue-200)"
         strokeWidth="0.5"
         fill="none"
       />
@@ -245,7 +244,7 @@ function SecurityGraphic() {
         cx="250"
         cy="235"
         r="13"
-        stroke="#2563EB"
+        stroke="var(--color-blue-600)"
         strokeWidth="1"
         fill="rgba(37,99,235,0.03)"
       />
@@ -255,16 +254,16 @@ function SecurityGraphic() {
         width="6"
         height="15"
         rx="2"
-        stroke="#2563EB"
+        stroke="var(--color-blue-600)"
         strokeWidth="1"
         fill="rgba(37,99,235,0.03)"
       />
 
       {/* Accent dots at compass points */}
-      <circle cx="250" cy="28" r="3" fill="#2563EB" opacity="0.35" />
-      <circle cx="250" cy="472" r="3" fill="#2563EB" opacity="0.35" />
-      <circle cx="28" cy="250" r="3" fill="#2563EB" opacity="0.35" />
-      <circle cx="472" cy="250" r="3" fill="#2563EB" opacity="0.35" />
+      <circle cx="250" cy="28" r="3" fill="var(--color-blue-600)" opacity="0.35" />
+      <circle cx="250" cy="472" r="3" fill="var(--color-blue-600)" opacity="0.35" />
+      <circle cx="28" cy="250" r="3" fill="var(--color-blue-600)" opacity="0.35" />
+      <circle cx="472" cy="250" r="3" fill="var(--color-blue-600)" opacity="0.35" />
 
       {/* Diagonal dashed guide lines */}
       {[
@@ -279,7 +278,7 @@ function SecurityGraphic() {
           y1={y}
           x2="250"
           y2="250"
-          stroke="#F1F5F9"
+          stroke="var(--color-slate-100)"
           strokeWidth="0.3"
           strokeDasharray="3 3"
         />
@@ -293,7 +292,7 @@ function SecurityGraphic() {
 export function SecurityTrustSection() {
   return (
     <section className="bg-white py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-[1200px] px-6">
         <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2 lg:gap-24">
           {/* Left Column — Content */}
           <motion.div

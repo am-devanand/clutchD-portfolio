@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { MotionConfig } from "motion/react";
 import { Navigation } from "@/components/layout/Navigation";
 import { NavigationMobile } from "@/components/layout/NavigationMobile";
 import { Footer } from "@/components/layout/Footer";
@@ -39,11 +40,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable}`}>
       <body className="min-h-screen bg-background text-text-primary antialiased">
-        <LoadingIntro />
-        <Navigation />
-        <NavigationMobile />
-        <main>{children}</main>
-        <Footer />
+        <MotionConfig reducedMotion="user">
+          <LoadingIntro />
+          <Navigation />
+          <NavigationMobile />
+          <main>{children}</main>
+          <Footer />
+        </MotionConfig>
       </body>
     </html>
   );

@@ -3,6 +3,8 @@
 import { motion } from "motion/react";
 import { createContext, useContext, type ReactNode } from "react";
 
+import { EASE } from "@/lib/motion";
+
 interface StaggerRevealProps {
   children: ReactNode;
   className?: string;
@@ -94,7 +96,7 @@ export function StaggerItem({
           x: 0,
           y: 0,
           transition: {
-            ease: [0.16, 1, 0.3, 1],
+            ease: EASE,
           },
         },
       }}

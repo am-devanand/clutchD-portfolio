@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 function StatusBadge({ status }: { status: "shipped" | "building" | "exploring" }) {
   const styles = {
-    shipped: "bg-green-500/10 text-green-500 border-green-500/30",
+    shipped: "bg-slate-500/10 text-slate-500 border-slate-500/30",
     building: "bg-primary/10 text-primary border-primary/30",
     exploring: "bg-blue-500/10 text-blue-400 border-blue-500/30",
   };
@@ -33,7 +33,7 @@ function StatusBadge({ status }: { status: "shipped" | "building" | "exploring" 
 
   return (
     <span
-      className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${styles[status]}`}
+      className={`inline-block rounded-full border px-2.5 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wider ${styles[status]}`}
     >
       {labels[status]}
     </span>
@@ -46,7 +46,7 @@ export default function RoadmapPage() {
       {/* HERO */}
       <StaggerReveal>
         <section className="bg-background px-6 py-24 lg:py-32">
-          <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-[1200px]">
             <nav className="flex items-center gap-1 text-sm text-text-muted">
               <Link href="/" className="transition-colors hover:text-primary">
                 Home
@@ -74,7 +74,7 @@ export default function RoadmapPage() {
             phaseIndex % 2 === 0 ? "bg-surface" : "bg-background"
           }`}
         >
-          <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-[1200px]">
             <StaggerReveal>
               <div className="relative mb-16">
                 {/* Phase marker */}
@@ -174,8 +174,8 @@ export default function RoadmapPage() {
 
       {/* CTA */}
       <StaggerReveal>
-        <section className="bg-background px-6 py-24 text-center">
-          <div className="mx-auto max-w-7xl">
+        <section className="bg-background px-6 py-20 text-left">
+          <div className="mx-auto max-w-[1200px]">
             <h2 className="font-display text-3xl italic text-text-primary md:text-4xl">
               Have a feature request?
             </h2>

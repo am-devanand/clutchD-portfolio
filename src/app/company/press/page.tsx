@@ -62,7 +62,7 @@ export default function PressPage() {
       {/* HERO */}
       <StaggerReveal>
         <section className="bg-background px-6 py-24 lg:py-32">
-          <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-[1200px]">
             <nav className="flex items-center gap-1 text-sm text-text-muted">
               <Link href="/" className="transition-colors hover:text-primary">
                 Home
@@ -178,20 +178,22 @@ export default function PressPage() {
 
       {/* CONTACT */}
       <StaggerReveal>
-        <section className="bg-surface px-6 py-24 text-center">
-          <div className="mx-auto max-w-7xl">
+        <section className="bg-surface px-6 py-20 text-left">
+          <div className="mx-auto max-w-[1200px]">
             <h2 className="font-display text-3xl italic text-text-primary md:text-4xl">
               Press Inquiries
             </h2>
             <p className="mt-3 text-text-secondary">
               For media inquiries, interview requests, or more information.
             </p>
-            <a
-              href="mailto:press@clutchd.com"
-              className="mt-8 inline-flex items-center justify-center gap-2 rounded-button bg-primary px-8 py-3.5 text-base font-medium text-white transition-all duration-150 hover:bg-primary-dark active:scale-[0.98]"
-            >
-              press@clutchd.com
-            </a>
+            <div className="mt-8 flex justify-center">
+              <a
+                href="mailto:press@clutchd.com"
+                className="inline-flex items-center justify-center gap-2 rounded-button bg-primary px-8 py-3.5 text-base font-medium text-white transition-all duration-150 hover:bg-primary-dark active:scale-[0.98]"
+              >
+                press@clutchd.com
+              </a>
+            </div>
           </div>
         </section>
       </StaggerReveal>

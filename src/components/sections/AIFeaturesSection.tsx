@@ -2,8 +2,8 @@
 
 import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "motion/react";
+import { EASE } from "@/lib/motion";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 // ── Feature Data ──
 
@@ -195,7 +195,7 @@ function NeuralNetwork({ activeIndex }: { activeIndex: number }) {
       {/* Subtle background dot grid */}
       <defs>
         <pattern id="nn-dots" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
-          <circle cx="1" cy="1" r="0.4" fill="#CBD5E1" />
+          <circle cx="1" cy="1" r="0.4" fill="var(--color-slate-300)" />
         </pattern>
         <filter id="nn-glow">
           <feGaussianBlur stdDeviation="3" result="blur" />
@@ -216,13 +216,13 @@ function NeuralNetwork({ activeIndex }: { activeIndex: number }) {
           y1={CY}
           x2={node.x}
           y2={node.y}
-          stroke={i === activeIndex ? "#2563EB" : "#E2E8F0"}
+          stroke={i === activeIndex ? "var(--color-blue-600)" : "var(--color-slate-200)"}
           strokeWidth={i === activeIndex ? 2 : 1}
           opacity={i === activeIndex ? 1 : 0.6}
           initial={{ pathLength: 0 }}
           whileInView={{ pathLength: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: EASE, delay: 0.05 * i }}
+          transition={{ duration: 0.3, ease: EASE, delay: 0.05 * i }}
         />
       ))}
 
@@ -230,7 +230,7 @@ function NeuralNetwork({ activeIndex }: { activeIndex: number }) {
       <motion.line
         x1={NODES[0].x} y1={NODES[0].y}
         x2={NODES[1].x} y2={NODES[1].y}
-        stroke="#E2E8F0"
+        stroke="var(--color-slate-200)"
         strokeWidth="0.5"
         strokeDasharray="3 3"
         initial={{ pathLength: 0 }}
@@ -241,7 +241,7 @@ function NeuralNetwork({ activeIndex }: { activeIndex: number }) {
       <motion.line
         x1={NODES[1].x} y1={NODES[1].y}
         x2={NODES[2].x} y2={NODES[2].y}
-        stroke="#E2E8F0"
+        stroke="var(--color-slate-200)"
         strokeWidth="0.5"
         strokeDasharray="3 3"
         initial={{ pathLength: 0 }}
@@ -252,7 +252,7 @@ function NeuralNetwork({ activeIndex }: { activeIndex: number }) {
       <motion.line
         x1={NODES[2].x} y1={NODES[2].y}
         x2={NODES[3].x} y2={NODES[3].y}
-        stroke="#E2E8F0"
+        stroke="var(--color-slate-200)"
         strokeWidth="0.5"
         strokeDasharray="3 3"
         initial={{ pathLength: 0 }}
@@ -263,7 +263,7 @@ function NeuralNetwork({ activeIndex }: { activeIndex: number }) {
       <motion.line
         x1={NODES[3].x} y1={NODES[3].y}
         x2={NODES[4].x} y2={NODES[4].y}
-        stroke="#E2E8F0"
+        stroke="var(--color-slate-200)"
         strokeWidth="0.5"
         strokeDasharray="3 3"
         initial={{ pathLength: 0 }}
@@ -274,7 +274,7 @@ function NeuralNetwork({ activeIndex }: { activeIndex: number }) {
       <motion.line
         x1={NODES[4].x} y1={NODES[4].y}
         x2={NODES[5].x} y2={NODES[5].y}
-        stroke="#E2E8F0"
+        stroke="var(--color-slate-200)"
         strokeWidth="0.5"
         strokeDasharray="3 3"
         initial={{ pathLength: 0 }}
@@ -285,7 +285,7 @@ function NeuralNetwork({ activeIndex }: { activeIndex: number }) {
       <motion.line
         x1={NODES[5].x} y1={NODES[5].y}
         x2={NODES[0].x} y2={NODES[0].y}
-        stroke="#E2E8F0"
+        stroke="var(--color-slate-200)"
         strokeWidth="0.5"
         strokeDasharray="3 3"
         initial={{ pathLength: 0 }}
@@ -304,20 +304,21 @@ function NeuralNetwork({ activeIndex }: { activeIndex: number }) {
               cy={node.y}
               r={14}
               fill="none"
-              stroke="#2563EB"
+              stroke="var(--color-blue-600)"
               strokeWidth="3"
               opacity={0.2}
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1.2, opacity: 0.15 }}
-              transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
+              transition={{ duration: 0.6, repeat: Infinity, ease: EASE }}
+              style={{ willChange: "transform" }}
             />
           )}
           <motion.circle
             cx={node.x}
             cy={node.y}
             r={i === activeIndex ? 10 : 7}
-            fill={i === activeIndex ? "#2563EB" : "#FFFFFF"}
-            stroke={i === activeIndex ? "#2563EB" : "#CBD5E1"}
+            fill={i === activeIndex ? "var(--color-blue-600)" : "var(--color-white)"}
+            stroke={i === activeIndex ? "var(--color-blue-600)" : "var(--color-slate-300)"}
             strokeWidth={2}
             initial={{ scale: 0 }}
             whileInView={{ scale: 1 }}
@@ -330,7 +331,7 @@ function NeuralNetwork({ activeIndex }: { activeIndex: number }) {
             x={node.x}
             y={node.y + (i < 3 ? 24 : -18)}
             textAnchor="middle"
-            fill={i === activeIndex ? "#2563EB" : "#94A3B8"}
+            fill={i === activeIndex ? "var(--color-blue-600)" : "var(--color-slate-400)"}
             fontSize="7"
             fontFamily="system-ui, -apple-system, sans-serif"
             fontWeight="600"
@@ -346,7 +347,7 @@ function NeuralNetwork({ activeIndex }: { activeIndex: number }) {
         cx={CX}
         cy={CY}
         r={28}
-        fill="#2563EB"
+        fill="var(--color-blue-600)"
         initial={{ scale: 0 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true }}
@@ -357,7 +358,7 @@ function NeuralNetwork({ activeIndex }: { activeIndex: number }) {
         cy={CY}
         r={34}
         fill="none"
-        stroke="#2563EB"
+        stroke="var(--color-blue-600)"
         strokeWidth="1"
         opacity={0.25}
         initial={{ scale: 0 }}
@@ -370,7 +371,7 @@ function NeuralNetwork({ activeIndex }: { activeIndex: number }) {
         cy={CY}
         r={42}
         fill="none"
-        stroke="#2563EB"
+        stroke="var(--color-blue-600)"
         strokeWidth="0.5"
         opacity={0.1}
         initial={{ scale: 0 }}
@@ -382,7 +383,7 @@ function NeuralNetwork({ activeIndex }: { activeIndex: number }) {
         x={CX}
         y={CY + 3}
         textAnchor="middle"
-        fill="#FFFFFF"
+        fill="var(--color-white)"
         fontSize="10"
         fontFamily="system-ui, -apple-system, sans-serif"
         fontWeight="600"
@@ -476,8 +477,6 @@ function FeatureItem({
 
 export function AIFeaturesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeRef = useRef(activeIndex);
-  activeRef.current = activeIndex;
 
   // Stable callback for child items
   const handleEnter = (index: number) => {
@@ -486,7 +485,7 @@ export function AIFeaturesSection() {
 
   return (
     <section className="bg-slate-50 px-6 py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-[1200px]">
         {/* ── Section Heading ── */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

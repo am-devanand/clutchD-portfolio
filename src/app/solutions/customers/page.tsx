@@ -51,7 +51,7 @@ export default function CustomersPage() {
       {/* HERO */}
       <StaggerReveal>
         <section className="bg-background px-6 py-24 lg:py-32">
-          <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-[1200px]">
             <nav className="flex items-center gap-1 text-sm text-text-muted">
               <Link href="/" className="transition-colors hover:text-primary">
                 Home
@@ -112,7 +112,7 @@ export default function CustomersPage() {
 
       {/* BENEFITS */}
       <section className="bg-surface px-6 py-24">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1200px]">
           <StaggerReveal>
             <SectionHeading subtitle="Everything you need when your car needs help.">
               How ClutchD Helps Drivers
@@ -140,7 +140,7 @@ export default function CustomersPage() {
 
       {/* HOW IT WORKS */}
       <section className="bg-background px-6 py-24">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1200px]">
           <StaggerReveal>
             <SectionHeading subtitle="From breakdown to done in three steps.">
               How It Works
@@ -185,7 +185,7 @@ export default function CustomersPage() {
 
       {/* STATS */}
       <section className="bg-surface px-6 py-16">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1200px]">
           <div className="grid grid-cols-2 gap-6 md:grid-cols-5">
             {stats.map((stat, i) => (
               <StaggerReveal key={stat.label} delay={i * 0.06}>
@@ -205,7 +205,7 @@ export default function CustomersPage() {
 
       {/* TESTIMONIALS */}
       <section className="bg-background px-6 py-24">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1200px]">
           <StaggerReveal>
             <SectionHeading subtitle="Hear from drivers like you.">
               Trusted by Thousands
@@ -230,8 +230,8 @@ export default function CustomersPage() {
 
       {/* CTA */}
       <StaggerReveal>
-        <section id="cta" className="bg-surface px-6 py-24 text-center">
-          <div className="mx-auto max-w-7xl">
+        <section id="cta" className="bg-surface px-6 py-20 text-left">
+          <div className="mx-auto max-w-[1200px]">
             <h2 className="font-display text-3xl italic text-text-primary md:text-4xl">
               Ready to get back on the road?
             </h2>

@@ -76,7 +76,7 @@ function FeatureItem({ feature }: { feature: RoadmapFeature }) {
 export function RoadmapSection() {
   return (
     <section className="relative overflow-hidden bg-white px-6 py-24 lg:py-32">
-      <div className="relative mx-auto max-w-7xl">
+      <div className="relative mx-auto max-w-[1200px]">
         <StaggerReveal>
           <StaggerItem>
             <SectionHeading subtitle="What we've shipped, what we're building, and what's next.">

@@ -27,7 +27,7 @@ export default function PlatformPage() {
       {/* A. HERO */}
       <StaggerReveal>
         <section className="bg-background px-6 py-24 lg:py-32">
-          <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-[1200px]">
             <div className="flex items-center gap-1 text-sm text-text-muted">
               <Link href="/" className="transition-colors hover:text-primary">
                 Home
@@ -49,7 +49,7 @@ export default function PlatformPage() {
       {/* B. ROLE DASHBOARDS — heading */}
       <StaggerReveal>
         <section className="bg-surface px-6 py-24">
-          <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-[1200px]">
             <SectionHeading subtitle="Every perspective of the platform is built for the person using it.">
               Tailored to Your Role
             </SectionHeading>
@@ -65,7 +65,7 @@ export default function PlatformPage() {
         return (
           <StaggerReveal key={role.id} delay={index * 0.05}>
           <section className={`px-6 ${bgClass}`}>
-            <div className="mx-auto min-h-[70vh] max-w-7xl py-16">
+            <div className="mx-auto min-h-[50vh] md:min-h-[70vh] max-w-[1200px] py-24">
               <div className="lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
                 {/* LEFT — Dashboard preview */}
                 <div>
@@ -75,16 +75,16 @@ export default function PlatformPage() {
                       <div className="mb-4 h-8 rounded-lg bg-surface-elevated" />
 
                       {/* Wireframe two-column layout */}
-                      <div className="flex gap-4">
+                      <div className="flex flex-col md:flex-row gap-4">
                         {/* Left stats column */}
-                        <div className="w-1/3 space-y-3">
+                        <div className="w-full md:w-1/3 space-y-3">
                           <div className="h-16 rounded-lg border border-border-subtle bg-surface-elevated/50" />
                           <div className="h-16 rounded-lg border border-border-subtle bg-surface-elevated/50" />
                           <div className="h-16 rounded-lg border border-border-subtle bg-surface-elevated/50" />
                         </div>
 
                         {/* Right content area */}
-                        <div className="w-2/3">
+                        <div className="w-full md:w-2/3">
                           <div className="h-48 rounded-lg border border-border-subtle bg-surface-elevated/50" />
                         </div>
                       </div>
@@ -152,7 +152,7 @@ export default function PlatformPage() {
 
       {/* C. TECHNOLOGY */}
       <section className="bg-background px-6 py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1200px]">
           <StaggerReveal>
             <SectionHeading subtitle="The infrastructure powering real-time automotive care.">
               Under the Hood
@@ -181,8 +181,8 @@ export default function PlatformPage() {
 
       {/* D. CTA */}
       <StaggerReveal>
-      <section className="bg-surface px-6 py-24 text-center">
-        <div className="mx-auto max-w-7xl">
+      <section className="bg-surface px-6 py-20 text-left">
+        <div className="mx-auto max-w-[1200px]">
           <h2 className="font-display text-3xl italic text-text-primary md:text-4xl">
             Ready to get started?
           </h2>

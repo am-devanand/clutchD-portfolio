@@ -105,7 +105,7 @@ export function FleetExperienceSection() {
 
       <div className="relative z-10">
         {/* Text content */}
-        <div className="mx-auto max-w-7xl px-6 text-center">
+        <div className="mx-auto max-w-[1200px] px-6 text-left">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -146,7 +146,7 @@ export function FleetExperienceSection() {
           transition={{ duration: 0.6, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
           className="mt-12"
         >
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-elevated lg:rounded-none lg:border-x-0">
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card lg:rounded-none lg:border-x-0">
             <Dashboard view="fleet" className="w-full" />
           </div>
         </motion.div>

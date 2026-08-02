@@ -165,16 +165,16 @@ const columns = [
   {
     title: "Platform",
     links: [
-      { label: "Command Center", href: "/platform/command-center" },
-      { label: "Live Tracking", href: "/platform/live-tracking" },
-      { label: "Service Catalog", href: "/platform/service-catalog" },
+      { label: "Command Center", href: "/platform" },
+      { label: "Live Tracking", href: "/platform" },
+      { label: "Service Catalog", href: "/platform" },
       { label: "Marketplace", href: "/marketplace" },
     ],
   },
   {
     title: "Solutions",
     links: [
-      { label: "Fleet Operators", href: "/solutions/fleet-operators" },
+      { label: "Fleet Operators", href: "/solutions/fleet" },
       { label: "EV Ecosystems", href: "/solutions/ev-ecosystems" },
       { label: "Insurance Providers", href: "/solutions/insurance" },
       { label: "Towing Partners", href: "/solutions/towing" },
@@ -183,10 +183,10 @@ const columns = [
   {
     title: "Technology",
     links: [
-      { label: "Smart Dispatch", href: "/technology/smart-dispatch" },
-      { label: "Operations Analytics", href: "/technology/analytics" },
-      { label: "Live Radar", href: "/technology/live-radar" },
-      { label: "API Integrations", href: "/technology/api" },
+      { label: "Smart Dispatch", href: "/platform" },
+      { label: "Operations Analytics", href: "/platform" },
+      { label: "Live Radar", href: "/platform" },
+      { label: "API Integrations", href: "/platform" },
     ],
   },
   {
@@ -225,12 +225,12 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h3 className="text-xs font-black uppercase tracking-[0.22em] text-slate-400">
+      <h3 className="text-xs font-semibold uppercase tracking-[0.05em] text-slate-400">
         {title}
       </h3>
       <ul className="mt-5 space-y-3">
         {links.map((link) => (
-          <li key={link.href}>
+          <li key={link.label}>
             <Link
               href={link.href}
               className="text-sm font-semibold text-slate-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 rounded"
@@ -251,7 +251,7 @@ export function Footer() {
 
   return (
     <footer className="footer-gradient border-t border-slate-800 text-white">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+      <div className="mx-auto max-w-[1200px] px-6 py-16 lg:px-6">
         <div className="grid gap-12 lg:grid-cols-[1.15fr_1.85fr]">
           {/* ── Left: Brand ── */}
           <div>
@@ -264,10 +264,10 @@ export function Footer() {
                 <LogoIcon />
               </span>
               <span>
-                <span className="block text-2xl font-black tracking-tight">
+                <span className="block text-2xl font-semibold tracking-tight">
                   ClutchD
                 </span>
-                <span className="mt-1 block text-[0.68rem] font-black uppercase tracking-[0.24em] text-blue-200">
+                <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.15em] text-blue-200">
                   Mobility Infrastructure
                 </span>
               </span>

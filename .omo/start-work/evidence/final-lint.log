@@ -1,0 +1,51 @@
+npm notice run clutchd-website@0.1.0 lint
+npm notice run eslint
+
+/home/dinusus/clutchD-portfolio/src/app/company/about/page.tsx
+  7:25  warning  'StaggerItem' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/dinusus/clutchD-portfolio/src/app/company/blog/page.tsx
+  3:10  warning  'SectionHeading' is defined but never used  @typescript-eslint/no-unused-vars
+  4:10  warning  'GlassCard' is defined but never used       @typescript-eslint/no-unused-vars
+
+/home/dinusus/clutchD-portfolio/src/app/company/investors/page.tsx
+  247:16  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+/home/dinusus/clutchD-portfolio/src/app/company/partners/page.tsx
+   48:33  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  109:45  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+/home/dinusus/clutchD-portfolio/src/app/legal/privacy/page.tsx
+  3:10  warning  'GlassCard' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/dinusus/clutchD-portfolio/src/app/roadmap/page.tsx
+  3:10  warning  'SectionHeading' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/dinusus/clutchD-portfolio/src/app/sign-in/page.tsx
+  112:26  warning  'i' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/dinusus/clutchD-portfolio/src/components/dashboard/MarketplaceView.tsx
+  51:3  warning  'isActive' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/dinusus/clutchD-portfolio/src/components/dashboard/MechanicView.tsx
+  15:65  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+/home/dinusus/clutchD-portfolio/src/components/sections/AIFeaturesSection.tsx
+  480:3  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/home/dinusus/clutchD-portfolio/src/components/sections/AIFeaturesSection.tsx:480:3
+  478 |   const [activeIndex, setActiveIndex] = useState(0);
+  479 |   const activeRef = useRef(activeIndex);
+> 480 |   activeRef.current = activeIndex;
+      |   ^^^^^^^^^^^^^^^^^ Cannot update ref during render
+  481 |
+  482 |   // Stable callback for child items
+  483 |   const handleEnter = (index: number) => {  react-hooks/refs
+
+/home/dinusus/clutchD-portfolio/src/components/sections/ProblemSection.tsx
+  125:7  warning  'HOVER_EASE' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 13 problems (5 errors, 8 warnings)
+

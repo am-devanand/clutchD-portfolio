@@ -2,10 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-
-// ── Easing ──
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { EASE } from "@/lib/motion";
 
 // ── Types ──
 
@@ -109,11 +106,12 @@ const ROLES: RoleInfo[] = [
 
 const PARTICLE_STYLES = `
 @keyframes particle-flow {
-  from { offset-distance: 0%; }
-  to { offset-distance: 100%; }
+  from { transform: translate(0, 0); opacity: 0.8; }
+  to { transform: translate(var(--tx), var(--ty)); opacity: 0; }
 }
 .particle-dot {
-  animation: particle-flow 2.5s linear infinite;
+  animation: particle-flow 2.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform;
 }
 `;
 
@@ -143,7 +141,7 @@ function RoleCard({ role }: { role: RoleInfo }) {
       <ul className="mt-2 space-y-1">
         {role.highlights.map((h) => (
           <li key={h} className="flex items-start gap-1.5 text-xs text-slate-600">
-            <span className="mt-[5px] h-1 w-1 shrink-0 rounded-full bg-blue-500" />
+            <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-blue-500" />
             {h}
           </li>
         ))}
@@ -167,9 +165,9 @@ export function EcosystemSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, ease: EASE }}
-        className="mx-auto max-w-7xl px-6"
+        className="mx-auto max-w-[1200px] px-6"
       >
-        <h2 className="text-center text-[clamp(2rem,3.5vw,4rem)] font-medium leading-[1.1] tracking-[-0.02em] text-slate-900">
+        <h2 className="text-left text-[clamp(2rem,3.5vw,4rem)] font-medium leading-[1.1] tracking-[-0.02em] text-slate-900">
           One platform. Every role.
         </h2>
       </motion.div>
@@ -190,12 +188,12 @@ export function EcosystemSection() {
                 y1={50}
                 x2={role.cx}
                 y2={role.cy}
-                stroke="#E2E8F0"
+                stroke="var(--color-slate-200)"
                 strokeWidth="1.5"
                 initial={{ pathLength: 0 }}
                 whileInView={{ pathLength: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
+                transition={{ duration: 0.3, ease: EASE, delay: 0.2 }}
               />
             ))}
 
@@ -204,15 +202,18 @@ export function EcosystemSection() {
               [0, 1, 2].map((i) => (
                 <circle
                   key={`${role.id}-p-${i}`}
+                  cx="50"
+                  cy="50"
                   r="1.5"
-                  fill="#93C5FD"
+                  fill="var(--color-blue-300)"
                   opacity="0.8"
                   className="particle-dot"
                   style={{
-                    offsetPath: `path("M 50 50 L ${role.cx} ${role.cy}")`,
+                    "--tx": `${role.cx - 50}`,
+                    "--ty": `${role.cy - 50}`,
                     animationDelay: `${i * 0.7}s`,
                     animationDuration: `${2.5 + i * 0.25}s`,
-                  }}
+                  } as React.CSSProperties}
                 />
               )),
             )}
@@ -307,7 +308,7 @@ export function EcosystemSection() {
                   key={h}
                   className="flex items-start gap-1.5 text-xs text-slate-600"
                 >
-                  <span className="mt-[5px] h-1 w-1 shrink-0 rounded-full bg-blue-500" />
+                  <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-blue-500" />
                   {h}
                 </li>
               ))}

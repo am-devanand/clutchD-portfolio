@@ -54,7 +54,7 @@ export function DriverView() {
             </svg>
 
             {/* Selected mechanic card overlay */}
-            <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-slate-200 bg-white p-4 shadow-lg">
+            <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-slate-200 bg-white p-4 shadow-card">
               <div className="flex items-center justify-between">
                 <div>
                   <div className="flex items-center gap-2">

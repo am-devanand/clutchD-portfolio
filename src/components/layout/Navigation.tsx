@@ -19,9 +19,9 @@ export function Navigation() {
     pathname === href || pathname.startsWith(href + "/");
 
   return (
-    <header className="sticky top-4 z-50 w-full px-4 md:px-8">
+    <header className="sticky top-4 z-50 w-full px-4 md:px-6">
       <div
-        className={`mx-auto flex h-[76px] max-w-7xl items-center justify-between rounded-full border px-6 lg:px-8 transition-all duration-300 ${
+        className={`mx-auto flex h-[76px] max-w-[1200px] items-center justify-between rounded-full border px-6 lg:px-6 transition-all duration-300 ${
           scrolled ? "glass-nav-scrolled" : "glass-nav"
         }`}
       >
@@ -38,7 +38,7 @@ export function Navigation() {
             fill="none"
             aria-hidden="true"
           >
-            <rect width="32" height="32" rx="8" fill="#2563eb" />
+            <rect width="32" height="32" rx="8" fill="var(--color-blue-600)" />
             <path
               d="M8 16h16M16 8v16"
               stroke="white"
@@ -86,7 +86,7 @@ export function Navigation() {
         {/* CTA buttons */}
         <div className="flex items-center gap-3">
           <Link
-            href="/login"
+            href="/sign-in"
             className="rounded-full px-4 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             aria-label="Sign in to your account"
           >

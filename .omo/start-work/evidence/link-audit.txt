@@ -1,0 +1,108 @@
+================================================================================
+LINK AUDIT REPORT — clutchD-portfolio (Next.js @ localhost:3055)
+Date: 2026-08-01
+Plan: clutchd-issue-fixes, WU-4.2 + AC1 + AC4
+================================================================================
+
+SECTION 1: ROUTE-BY-ROUTE HTTP CODES (23 routes, curl -sL)
+--------------------------------------------------------------------------------
+200 /
+200 /company/about/
+200 /company/blog/
+200 /company/careers/
+200 /company/contact/
+200 /company/investors/
+200 /company/partners/
+200 /company/press/
+200 /legal/privacy/
+200 /legal/terms/
+200 /marketplace/
+200 /platform/
+200 /pricing/
+200 /roadmap/
+200 /safety/
+200 /sign-in/
+200 /solutions/customers/
+200 /solutions/ev-ecosystems/
+200 /solutions/fleet/
+200 /solutions/garages/
+200 /solutions/insurance/
+200 /solutions/mechanics/
+200 /solutions/towing/
+
+Result: 23/23 routes HTTP 200
+
+SECTION 2: AC1 — 14 ORIGINALLY-BROKEN TARGETS
+--------------------------------------------------------------------------------
+  #  Target                      HTTP  Status  Notes
+---  --------------------------  ------  ------
+  1  /sign-in                    200     NEW PAGE (6 of 14)
+  2  /solutions/ev-ecosystems    200     NEW PAGE
+  3  /solutions/insurance        200     NEW PAGE
+  4  /solutions/towing           200     NEW PAGE
+  5  /company/contact            200     NEW PAGE
+  6  /company/partners           200     NEW PAGE
+  7  /platform (relink 1)        200     RELINK DEST (8 of 14)
+  8  /platform (relink 2)        200     RELINK DEST
+  9  /platform (relink 3)        200     RELINK DEST
+ 10  /solutions/fleet            200     RELINK DEST (verified specifically)
+ 11  /platform (relink 4)        200     RELINK DEST
+ 12  /platform (relink 5)        200     RELINK DEST
+ 13  /platform (relink 6)        200     RELINK DEST
+ 14  /platform (relink 7)        200     RELINK DEST
+
+Result: 14/14 targets resolved 200
+
+SECTION 3: INTERNAL HREF CRAWL (homepage + footer)
+--------------------------------------------------------------------------------
+Unique internal hrefs extracted from homepage HTML:
+  /                     -> 200  (in route list)
+  /company/about        -> 200  (in route list)
+  /company/careers      -> 200  (in route list)
+  /company/contact      -> 200  (in route list)
+  /company/partners     -> 200  (in route list)
+  /legal/privacy        -> 200  (in route list)
+  /legal/terms          -> 200  (in route list)
+  /login                -> 404  *** NOT IN 23 ROUTES — BROKEN LINK ***
+  /marketplace          -> 200  (in route list)
+  /platform             -> 200  (in route list)
+  /pricing              -> 200  (in route list)
+  /roadmap              -> 200  (in route list)
+  /solutions/customers  -> 200  (in route list)
+  /solutions/ev-ecosystems -> 200 (in route list)
+  /solutions/fleet      -> 200  (in route list)
+  /solutions/insurance  -> 200  (in route list)
+  /solutions/towing     -> 200  (in route list)
+
+Hrefs NOT in the 23 enumerated routes:
+  - /login  (returns 404, linked from homepage header "Sign In" button)
+
+SECTION 4: SOFT-404 CHECK
+--------------------------------------------------------------------------------
+Method: grep each route's HTML body for "404", "not-found", "Page not found" markers.
+All 23 routes that return HTTP 200 have proper page titles and real content:
+  /                     -> "ClutchD — The Operating System for Automotive Care"
+  /sign-in              -> "Sign In — ClutchD"
+  /platform/            -> "Platform — ClutchD"
+  /solutions/fleet/     -> "For Fleets — ClutchD"
+  /company/contact/     -> "Contact — ClutchD"
+  ... (all 23 routes have unique, meaningful titles — no soft-404s detected)
+
+The /login page returns HTTP 404 and renders the Next.js not-found template
+("404" + "Page not found" + "The page you're looking for doesn't exist or has
+been moved."). This is a genuine 404, not a soft-404.
+
+Result: No soft-404s detected among the 23 routes.
+
+================================================================================
+FINAL VERDICT
+================================================================================
+INTERNAL 404s: 1
+  - /login (linked from homepage header "Sign In" button, not in 23 routes)
+
+AC1 (14 broken targets): 14/14 resolved 200 — PASS
+Route enumeration (23 routes): 23/23 HTTP 200 — PASS
+Soft-404 check: No soft-404s — PASS
+Internal href crawl: 1 broken link (/login) — FAIL
+
+OVERALL: FAIL — 1 internal 404 remains (/login)

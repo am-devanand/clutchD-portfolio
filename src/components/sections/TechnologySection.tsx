@@ -3,8 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { technology } from "@/data/technology";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { EASE } from "@/lib/motion";
 
 // ── Category definitions ──
 
@@ -19,25 +18,25 @@ const CATEGORIES: Record<string, CategoryDef> = {
   geospatial: {
     id: "geospatial",
     label: "Geospatial Intelligence",
-    color: "#10B981",
+    color: "var(--color-green-500)",
     tags: ["PostGIS", "PostgreSQL", "RTK Query"],
   },
   realtime: {
     id: "realtime",
     label: "Real-Time Infrastructure",
-    color: "#3B82F6",
+    color: "var(--color-blue-500)",
     tags: ["WebSocket", "Event Bus", "Redis Pub/Sub"],
   },
   security: {
     id: "security",
     label: "Financial Security",
-    color: "#8B5CF6",
+    color: "var(--color-violet-500)",
     tags: ["PCI DSS L1", "AES-256", "Escrow Contract"],
   },
   commerce: {
     id: "commerce",
     label: "Commerce Engine",
-    color: "#F59E0B",
+    color: "var(--color-amber-500)",
     tags: ["GraphQL", "Inventory API", "Supplier Gateway"],
   },
 };
@@ -143,13 +142,13 @@ function SectionProgress() {
     <div ref={ref} className="absolute inset-x-0 top-0 h-0.5 bg-slate-100">
       <motion.div
         className="relative h-full origin-left"
-        style={{ scaleX, background: "linear-gradient(90deg, #10B981, #3B82F6, #8B5CF6, #F59E0B)" }}
+        style={{ scaleX, background: "linear-gradient(90deg, var(--color-green-500), var(--color-blue-500), var(--color-violet-500), var(--color-amber-500))" }}
       >
         {/* Glow at the leading edge */}
         <motion.div
           className="absolute -right-1 -top-[3px] h-2 w-4 rounded-full"
           style={{
-            background: "#F59E0B",
+            background: "var(--color-amber-500)",
             filter: "blur(4px)",
             opacity: 0.6,
           }}
@@ -196,7 +195,7 @@ function StackTier({
           {/* ── Left column: level + category ── */}
           <div className="flex items-start gap-3 md:flex-col md:gap-2">
             {/* Level number */}
-            <span className="font-mono text-[0.625rem] font-medium tracking-[0.15em] text-slate-300">
+            <span className="font-mono text-xs font-medium tracking-[0.15em] text-slate-300">
               TIER {String(index + 1).padStart(2, "0")}
             </span>
 
@@ -246,7 +245,7 @@ function StackTier({
 
       {/* Animated dash line connector to next tier */}
       <motion.div
-        className="absolute bottom-0 left-[5px] h-4 w-px md:left-[7px]"
+        className="absolute bottom-0 left-1 h-4 w-px md:left-2"
         style={{ backgroundColor: `${category.color}30` }}
         initial={{ scaleY: 0 }}
         whileInView={{ scaleY: 1 }}
@@ -280,7 +279,7 @@ export function TechnologySection() {
       {/* Progress bar */}
       <SectionProgress />
 
-      <div className="relative mx-auto max-w-7xl px-6">
+      <div className="relative mx-auto max-w-[1200px] px-6">
         {/* ── Heading ── */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -289,7 +288,7 @@ export function TechnologySection() {
           transition={{ duration: 0.5, ease: EASE }}
           className="text-left"
         >
-          <p className="mb-2 font-mono text-[0.625rem] font-medium uppercase tracking-[0.2em] text-slate-400">
+          <p className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.2em] text-slate-400">
             Technology
           </p>
           <h2 className="text-[clamp(2rem,3.5vw,3.75rem)] font-medium leading-[1.08] tracking-[-0.02em] text-slate-900">
@@ -305,7 +304,7 @@ export function TechnologySection() {
         <div className="relative mx-auto mt-16 max-w-3xl lg:mt-20">
           {/* Vertical spine line ── colored gradient that traces through */}
           <motion.div
-            className="absolute left-[5px] top-0 h-full w-px bg-gradient-to-b from-emerald-400 via-blue-400 via-violet-400 to-amber-400 opacity-30 md:left-[7px]"
+            className="absolute left-1 top-0 h-full w-px bg-gradient-to-b from-emerald-400 via-blue-400 via-violet-400 to-amber-400 opacity-30 md:left-2"
             initial={{ scaleY: 0, opacity: 0 }}
             whileInView={{ scaleY: 1, opacity: 0.3 }}
             viewport={{ once: true }}
@@ -331,7 +330,7 @@ export function TechnologySection() {
           transition={{ duration: 0.5, ease: EASE, delay: 0.8 }}
           className="mt-10 text-center"
         >
-          <span className="font-mono text-[0.625rem] uppercase tracking-[0.15em] text-slate-300">
+          <span className="font-mono text-xs uppercase tracking-[0.15em] text-slate-300">
             ⚡ Full-stack · Real-time · Secure
           </span>
         </motion.div>
