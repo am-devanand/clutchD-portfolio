@@ -30,10 +30,12 @@ const RADIAL_VARS = {
 } as React.CSSProperties;
 
 /** Polar position for module index i. Angle 0° = top, clockwise. */
+const snap = (n: number) => Math.round(n * 1e4) / 1e4;
+
 const polar = (i: number) => {
   const rad = ((i * STEP_ANGLE - 90) * Math.PI) / 180;
-  const cos = Math.cos(rad);
-  const sin = Math.sin(rad);
+  const cos = snap(Math.cos(rad));
+  const sin = snap(Math.sin(rad));
   return {
     /** Node-center X, in % of container */
     x: 50 + RADIUS * cos,
@@ -238,8 +240,8 @@ function HubFace({ inspecting }: { inspecting: boolean }) {
   const ticks = Array.from({ length: 12 }, (_, k) => {
     const major = k % 2 === 0;
     const angle = ((k * 30 - 90) * Math.PI) / 180;
-    const cos = Math.cos(angle);
-    const sin = Math.sin(angle);
+    const cos = snap(Math.cos(angle));
+    const sin = snap(Math.sin(angle));
     const r1 = major ? 40 : 43;
     return (
       <line
@@ -265,6 +267,16 @@ function HubFace({ inspecting }: { inspecting: boolean }) {
         <circle cx="50" cy="50" r="47.5" fill="none" stroke="var(--color-slate-200)" strokeWidth="0.5" />
         <circle cx="50" cy="50" r="34" fill="none" stroke="var(--color-slate-200)" strokeWidth="0.5" strokeDasharray="1.5 2.5" />
         {ticks}
+        {!reducedMotion && (
+          <motion.g
+            style={{ transformBox: "view-box", transformOrigin: "50px 50px" }}
+            animate={{ rotate: 360 }}
+            transition={{ duration: 16, ease: "linear", repeat: Infinity }}
+          >
+            <line x1="50" y1="50" x2="50" y2="14" stroke="var(--color-blue-500)" strokeWidth="0.75" strokeLinecap="round" opacity="0.3" />
+          </motion.g>
+        )}
+        <circle cx="50" cy="50" r="1.25" fill="var(--color-blue-500)" opacity="0.4" />
       </svg>
 
       <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-slate-900">
@@ -282,8 +294,10 @@ function HubFace({ inspecting }: { inspecting: boolean }) {
             transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
           />
         )}
-        <span
-          className={`relative inline-flex h-1.5 w-1.5 rounded-full transition-colors duration-200 ${inspecting ? "bg-blue-500" : "bg-slate-300"}`}
+        <motion.span
+          className={`relative inline-flex h-1.5 w-1.5 rounded-full ${inspecting ? "bg-blue-500" : "bg-blue-500/50"}`}
+          animate={!inspecting && !reducedMotion ? { opacity: [0.35, 0.9, 0.35] } : undefined}
+          transition={{ duration: 2.8, ease: "easeInOut", repeat: Infinity }}
         />
       </span>
     </div>
@@ -309,13 +323,16 @@ function RadialVisualization() {
         aria-label="ClutchD ecosystem modules"
       >
         {/* ── Light pool behind the radial (DESIGN.md §7 instrument) ── */}
-        <div
+        <motion.div
           className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
           style={{ width: `${RADIUS * 2.4}%`, height: `${RADIUS * 2.4}%` }}
           aria-hidden="true"
+          initial={false}
+          animate={reducedMotion ? undefined : { scale: [1, 1.07, 1], opacity: [0.75, 1, 0.75] }}
+          transition={{ duration: 6, ease: "easeInOut", repeat: Infinity }}
         >
           <div className="h-full w-full rounded-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.9)_0%,transparent_62%)]" />
-        </div>
+        </motion.div>
 
         {/* ── Connector lines + orbit ring (hairline, instrument-stroke) ── */}
         <svg
@@ -333,16 +350,22 @@ function RadialVisualization() {
             strokeWidth="0.5"
             opacity="0.4"
           />
-          <circle
-            cx="50"
-            cy="50"
-            r={RADIUS * 0.66}
-            fill="none"
-            stroke="var(--color-slate-300)"
-            strokeWidth="0.5"
-            strokeDasharray="1.5 2.5"
-            opacity="0.35"
-          />
+          <motion.g
+            style={{ transformBox: "view-box", transformOrigin: "50px 50px" }}
+            animate={reducedMotion ? undefined : { rotate: 360 }}
+            transition={{ duration: 60, ease: "linear", repeat: Infinity }}
+          >
+            <circle
+              cx="50"
+              cy="50"
+              r={RADIUS * 0.66}
+              fill="none"
+              stroke="var(--color-slate-300)"
+              strokeWidth="0.5"
+              strokeDasharray="1.5 2.5"
+              opacity="0.35"
+            />
+          </motion.g>
 
           {ROLES.map((role, i) => {
             const { x, y, cos, sin } = polar(i);
@@ -373,14 +396,20 @@ function RadialVisualization() {
                     delay: 0.2 + i * 0.08,
                   }}
                 />
-                {isActive && !reducedMotion && (
+                {!reducedMotion && (
                   <motion.circle
-                    r="1.2"
+                    r={isActive ? 1.3 : 1}
                     fill="var(--color-blue-500)"
-                    initial={{ offsetDistance: "0%" }}
-                    animate={{ offsetDistance: "100%" }}
-                    transition={{ duration: 0.7, ease: "linear", repeat: Infinity, repeatDelay: 0.35 }}
-                    style={{ offsetPath: `path("M ${x2} ${y2} L ${x1} ${y1}")` }}
+                    initial={{ offsetDistance: "0%", opacity: isActive ? 0.9 : hoveredId ? 0.04 : 0.18 }}
+                    animate={{ offsetDistance: "100%", opacity: isActive ? 0.9 : hoveredId ? 0.04 : 0.18 }}
+                    transition={{
+                      duration: isActive ? 0.55 : 2.2,
+                      ease: "linear",
+                      repeat: Infinity,
+                      repeatDelay: isActive ? 0.15 : 0,
+                      delay: isActive ? 0 : i * 0.18,
+                    }}
+                    style={{ offsetPath: `path("M ${isActive ? x2 : x1} ${isActive ? y2 : y1} L ${isActive ? x1 : x2} ${isActive ? y1 : y2}")` }}
                   />
                 )}
               </motion.g>
@@ -419,13 +448,23 @@ function RadialVisualization() {
           return (
             <div
               key={role.id}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 transition-opacity duration-200 ${isDimmed ? "opacity-40" : "opacity-100"}`}
+              className={`absolute -translate-x-1/2 -translate-y-1/2 ${isDimmed ? "opacity-40" : "opacity-100"}`}
               style={{ left: `${x}%`, top: `${y}%`, width: "var(--node-size)", height: "var(--node-size)" }}
               onMouseEnter={() => handleEnter(role.id)}
               onMouseLeave={handleLeave}
               onFocus={() => handleEnter(role.id)}
               onBlur={handleLeave}
             >
+              <motion.div
+                className="h-full w-full"
+                initial={false}
+                animate={
+                  !reducedMotion
+                    ? { y: [0, isActive ? -6 : -4, 0] }
+                    : undefined
+                }
+                transition={{ duration: 4 + (i % 3) * 0.8, ease: "easeInOut", repeat: Infinity, delay: i * 0.35 }}
+              >
               {role.href ? (
                 <Link
                   href={role.href}
@@ -453,6 +492,7 @@ function RadialVisualization() {
                   </span>
                 </button>
               )}
+              </motion.div>
             </div>
           );
         })}
@@ -478,7 +518,18 @@ function RadialVisualization() {
                   transition={{ duration: 0.25, ease: EASE }}
                   className="flex h-full w-full items-center justify-center text-sm text-slate-400"
                 >
-                  Hover a module to explore its role.
+                  <span className="flex items-center gap-2">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <motion.span
+                        className="absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-60"
+                        aria-hidden="true"
+                        animate={reducedMotion ? undefined : { scale: [1, 2.2], opacity: [0.6, 0] }}
+                        transition={{ duration: 2.8, repeat: Infinity, ease: "easeOut" }}
+                      />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-blue-500" />
+                    </span>
+                    Live network — hover a module to inspect its role.
+                  </span>
                 </motion.p>
               )}
             </AnimatePresence>
